@@ -376,6 +376,21 @@ a:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
 .world-footer{margin-top:25px;display:flex;justify-content:space-between;align-items:center;gap:25px}
 .world-footer p{color:var(--muted);line-height:1.6;max-width:540px}
 @media(max-width:760px){.world-grid{grid-template-columns:1fr}.world-card{min-height:250px}.world-footer{flex-direction:column;align-items:stretch}.world-footer .btn{width:100%}}
+
+.first-listen{margin:28px auto 0;padding:12px;display:flex;gap:16px;align-items:center;text-align:left;max-width:510px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.73);backdrop-filter:blur(12px);border-radius:16px}
+.first-listen img{width:104px;height:104px;object-fit:cover;border-radius:10px;flex:0 0 104px}
+.first-listen-body{flex:1;min-width:0}
+.first-listen-label{color:#ffbe76;text-transform:uppercase;letter-spacing:.13em;font-size:.63rem;font-weight:700;margin:0 0 7px}
+.first-listen-body strong{display:block;font-size:.93rem;margin-bottom:12px}
+.first-listen audio{display:block;width:100%;height:38px}
+.artwork-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.artwork-card{min-width:0;text-decoration:none;color:white;overflow:hidden;background:#131313;border:1px solid rgba(255,255,255,.14);border-radius:14px;transition:transform .2s,border-color .2s}
+.artwork-card:hover{transform:translateY(-3px);border-color:rgba(255,123,34,.6)}
+.artwork-card img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+.artwork-card span{display:block;font:700 .8rem 'Inter',sans-serif;line-height:1.4;padding:15px 12px}
+.artwork-card small{display:block;color:var(--gold);font-size:.7rem;margin-top:4px}
+.gallery-note{color:var(--muted);line-height:1.7;margin:28px 0 20px}
+@media(max-width:760px){.artwork-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.first-listen{margin-top:25px}.first-listen img{width:76px;height:76px;flex-basis:76px}.first-listen-body strong{font-size:.8rem}}
 </style>
 </head>
 
@@ -395,6 +410,17 @@ a:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
     <h1 class="mark">Little<br>Tin God</h1>
     <p class="tagline">Original songs brought to life through cinematic animated music videos.</p>
     <p class="micro">The music is the soul. Everything else listens.</p>
+    <div class="first-listen" aria-label="Listen to Little Tin God">
+      <img src="kdyw-cover.jpg" alt="Knocking Down Your Walls cover artwork" width="112" height="112" fetchpriority="high">
+      <div class="first-listen-body">
+        <p class="first-listen-label">Hear the music · 30 second preview</p>
+        <strong>Knocking Down Your Walls</strong>
+        <audio controls preload="metadata" aria-label="Play 30 second preview of Knocking Down Your Walls">
+          <source src="kdyw-preview.mp3" type="audio/mpeg">
+          Your browser does not support audio playback.
+        </audio>
+      </div>
+    </div>
 
     <div class="actions">
       <a class="btn orange" href="#videos">Watch the Music Videos</a>
@@ -426,28 +452,17 @@ a:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
 
 <section class="section featured-worlds" aria-labelledby="featured-worlds-title">
   <div class="panel">
-    <p class="kicker">From the studio</p>
-    <h2 class="section-title" id="featured-worlds-title">Featured worlds</h2>
-    <p class="section-intro">Four distinct songs. Four different cinematic experiences. Start with whichever catches your curiosity.</p>
-    <div class="world-grid">
-      <article class="world-card world-tick">
-        <span class="world-number">01 / Rhythm &amp; rebellion</span>
-        <div class="world-copy"><h3>Why Can't I<br>Line Up?</h3><p>A rhythm that refuses to fall in line.</p></div>
-      </article>
-      <article class="world-card world-save">
-        <span class="world-number">02 / Fantasy &amp; survival</span>
-        <div class="world-copy"><h3>Save Point</h3><p>One more chance. One impossible escape.</p></div>
-      </article>
-      <article class="world-card world-empty">
-        <span class="world-number">03 / Darkness &amp; longing</span>
-        <div class="world-copy"><h3>Empty as<br>the Night</h3><p>A dark world with something human at its centre.</p></div>
-      </article>
-      <article class="world-card world-fluent">
-        <span class="world-number">04 / Industrial &amp; intimate</span>
-        <div class="world-copy"><h3>Fluent in<br>Your Almost</h3><p>The ache of something never quite arriving.</p></div>
-      </article>
+    <p class="kicker">Art from the catalogue</p>
+    <h2 class="section-title" id="featured-worlds-title">Music you can see</h2>
+    <p class="section-intro">Real Little Tin God release artwork. The cinematic film gallery is coming next, with stills from the actual videos.</p>
+    <div class="artwork-grid">
+      <a class="artwork-card" href="https://distrokid.com/hyperfollow/littletingod/pocket-full-of-rain" target="_blank" rel="noopener noreferrer"><img src="Pocket-full-of-rain-cover.jpg" alt="Original cover art for Pocket Full of Rain" loading="lazy"><span>Pocket Full of Rain <small>Listen ↗</small></span></a>
+      <a class="artwork-card" href="https://distrokid.com/hyperfollow/littletingod/pouring-rain/" target="_blank" rel="noopener noreferrer"><img src="pouring-rain-cover.jpg" alt="Original cover art for Pouring Rain" loading="lazy"><span>Pouring Rain <small>Listen ↗</small></span></a>
+      <a class="artwork-card" href="https://distrokid.com/hyperfollow/littletingod/secluded-soul" target="_blank" rel="noopener noreferrer"><img src="secluded-soul-cover.jpg" alt="Original cover art for Secluded Soul" loading="lazy"><span>Secluded Soul <small>Listen ↗</small></span></a>
+      <a class="artwork-card" href="https://distrokid.com/hyperfollow/littletingod/modern-crusader/" target="_blank" rel="noopener noreferrer"><img src="modern-crusader-cover.jpg" alt="Original cover art for Modern Crusader" loading="lazy"><span>Modern Crusader <small>Listen ↗</small></span></a>
     </div>
-    <div class="world-footer"><p>Watch the films through the official channel while individual video links and final artwork are prepared.</p><a class="btn blue" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@Little_Tin_God">Watch on YouTube ↗</a></div>
+    <p class="gallery-note">For the latest animated music videos — including Why Can't I Line Up?, Save Point, Empty as the Night and Fluent in Your Almost — visit the official video channel.</p>
+    <a class="btn blue" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@Little_Tin_God">Watch Original Music Videos ↗</a>
   </div>
 </section>
 
