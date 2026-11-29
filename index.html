@@ -3,7 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Little Tin God</title>
+<title>Little Tin God | Original Music & Cinematic Music Videos</title>
+<meta name="description" content="Little Tin God creates original songs and cinematic animated music videos. Explore the music, discover the worlds, and listen on your favourite platform.">
+<meta name="theme-color" content="#030303">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Little Tin God — Original Music & Cinematic Music Videos">
+<meta property="og:description" content="Original songs. Cinematic animated worlds. The music is the soul. Everything else listens.">
+<meta property="og:url" content="https://littletingod.live/">
+<meta property="og:image" content="https://littletingod.live/hero-ltg.jpg">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -328,6 +336,31 @@ audio{width:100%}
   .btn{width:100%}
   .nav{width:calc(100% - 20px);justify-content:center}
 }
+
+.section-title{font-family:'Cinzel',serif;font-size:clamp(2.1rem,7vw,4.5rem);line-height:1.05;text-transform:uppercase;margin:0 0 16px}
+.section-intro{color:var(--muted);line-height:1.75;max-width:660px;margin:0 0 32px}
+.cinema{background:radial-gradient(circle at 78% 35%,rgba(255,123,34,.12),transparent 40%),linear-gradient(180deg,#030303,#0b0b0b,#030303)}
+.cinema-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:0;border:1px solid var(--line);background:#0b0b0b;border-radius:24px;overflow:hidden}
+.cinema-art{min-height:400px;position:relative;display:block;overflow:hidden;background:#111}
+.cinema-art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .45s ease}
+.cinema-art:hover img{transform:scale(1.045)}
+.play-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:68px;width:68px;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.55);backdrop-filter:blur(10px);border-radius:50%;display:grid;place-items:center;font-size:24px;padding-left:4px}
+.cinema-copy{padding:clamp(25px,4vw,55px);align-self:center}
+.cinema-copy h3{font-family:'Cinzel',serif;text-transform:uppercase;font-size:clamp(1.7rem,3vw,2.8rem);line-height:1.15;margin:0 0 20px}
+.cinema-copy p:not(.kicker){line-height:1.8;color:var(--muted)}
+.cinema-copy .cinema-titles{font-size:.85rem;color:#e5c3a4}
+.cinema-copy .btn{margin-top:18px}
+.catalog-links{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 28px}
+a:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+@media(max-width:760px){
+ .cinema-layout{grid-template-columns:1fr}
+ .cinema-art{min-height:260px}
+ .cinema-copy{padding:28px 22px}
+ .section{padding:100px 18px 70px}
+ .nav{gap:0}
+ .nav a{letter-spacing:.08em;font-size:.58rem;padding:10px 8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cinema-art img{transition:none}}
 </style>
 </head>
 
@@ -335,21 +368,43 @@ audio{width:100%}
 
 <nav class="nav">
   <a href="#top">Signal</a>
-  <a href="#pocketfull">Current</a>
-  <a href="#archive">Archive</a>
+  <a href="#videos">Watch</a>
+  <a href="#pocketfull">Listen</a>
+  <a href="#archive">Releases</a>
   <a href="#follow">Follow</a>
 </nav>
 
 <section class="section hero" id="top">
   <div class="panel">
-    <p class="kicker">Signal Received</p>
+    <p class="kicker">Original music · Cinematic animated worlds</p>
     <h1 class="mark">Little<br>Tin God</h1>
-    <p class="tagline">emotional transmissions for the ones still moving through the signal.</p>
-    <p class="micro">reception point</p>
+    <p class="tagline">Original songs brought to life through cinematic animated music videos.</p>
+    <p class="micro">The music is the soul. Everything else listens.</p>
 
     <div class="actions">
-      <a class="btn orange" href="#pocketfull">Enter Transmission</a>
-      <a class="btn blue" href="#archive">Recovered Signals</a>
+      <a class="btn orange" href="#videos">Watch the Music Videos</a>
+      <a class="btn blue" href="#pocketfull">Listen to the Music</a>
+    </div>
+  </div>
+</section>
+
+<section class="section cinema" id="videos" aria-labelledby="videos-title">
+  <div class="panel">
+    <p class="kicker">The songs become worlds</p>
+    <h2 class="section-title" id="videos-title">Original music videos</h2>
+    <p class="section-intro">Every world begins with a song. Explore the animated music videos and the stories inside the sound.</p>
+    <div class="cinema-layout">
+      <a class="cinema-art" href="https://www.youtube.com/@Little_Tin_God" target="_blank" rel="noopener noreferrer" aria-label="Explore Little Tin God original music videos on YouTube">
+        <img src="hero-ltg.jpg" alt="Little Tin God cinematic artwork" loading="lazy">
+        <span class="play-badge" aria-hidden="true">▶</span>
+      </a>
+      <div class="cinema-copy">
+        <p class="kicker">Enter the worlds</p>
+        <h3>Music first.<br>Worlds without limits.</h3>
+        <p>Animation, atmosphere and story are built around the sound — not the other way around.</p>
+        <p class="cinema-titles">Save Point · Empty as the Night · Why Can't I Line Up? · Fluent in Your Almost</p>
+        <a class="btn orange" href="https://www.youtube.com/@Little_Tin_God" target="_blank" rel="noopener noreferrer">Explore the Videos ↗</a>
+      </div>
     </div>
   </div>
 </section>
@@ -359,7 +414,7 @@ audio{width:100%}
     <img src="Pocket-full-of-rain-cover.jpg" alt="Pocket Full of Rain">
 
     <div class="release-body">
-      <p class="kicker">Latest Transmission / Now Active</p>
+      <p class="kicker">From the catalogue</p>
       <h2>Pocket Full<br>of Rain</h2>
 
       <p>
@@ -386,10 +441,15 @@ audio{width:100%}
 
 <section class="section archive" id="archive">
   <div class="panel">
-    <p class="kicker">Recovered Signals</p>
+    <p class="kicker">The music</p>
 
-    <h2 class="mark" style="font-size:clamp(2.4rem,10vw,5rem)">Archive</h2>
+    <h2 class="mark" style="font-size:clamp(2.4rem,10vw,5rem)">Selected Releases</h2>
 
+    <p class="section-intro">Listen to selected releases below, or browse the wider catalogue on Apple Music and Spotify.</p>
+    <div class="catalog-links">
+      <a class="btn orange" href="https://music.apple.com/us/artist/little-tin-god/1893544903" target="_blank" rel="noopener noreferrer">Apple Music catalogue ↗</a>
+      <a class="btn blue" href="https://open.spotify.com/album/6dL3yxqqF4xTEGEIAPI5Sv" target="_blank" rel="noopener noreferrer">Save Point on Spotify ↗</a>
+    </div>
     <div class="archive-grid">
 
       <article class="archive-card">
@@ -497,7 +557,7 @@ audio{width:100%}
       Reception Complete.
     </h2>
 
-    <p class="tagline">different versions. same signal.</p>
+    <p class="tagline">The music is the soul. Everything else listens.</p>
 
     <div class="socials">
       <a class="icon-btn" href="https://www.tiktok.com/@little_tin_god" target="_blank" rel="noopener">TT</a>
@@ -508,7 +568,7 @@ audio{width:100%}
 </section>
 
 <footer class="footer">
-  different versions. same signal.<br>
+  Original music · Cinematic animated worlds<br>
   Contact: <a href="mailto:hello@littletingod.live">hello@littletingod.live</a>
 </footer>
 
