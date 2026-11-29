@@ -361,6 +361,21 @@ a:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
  .nav a{letter-spacing:.08em;font-size:.58rem;padding:10px 8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cinema-art img{transition:none}}
+.featured-worlds{background:linear-gradient(180deg,#030303 0%,#070707 50%,#030303 100%)}
+.world-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.world-card{isolation:isolate;min-height:300px;position:relative;overflow:hidden;border-radius:19px;border:1px solid rgba(255,255,255,.16);padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.world-card:before{content:"";position:absolute;z-index:-1;inset:0;opacity:.95}
+.world-card:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,rgba(0,0,0,.87) 95%)}
+.world-tick:before{background:radial-gradient(ellipse at 75% 30%,#e8a55c 0%,#965526 23%,transparent 49%),linear-gradient(145deg,#344e51,#182b29 52%,#050c0b)}
+.world-save:before{background:radial-gradient(ellipse at 65% 40%,#b27d43,transparent 44%),linear-gradient(145deg,#465249,#152e31 56%,#080f0d)}
+.world-empty:before{background:radial-gradient(ellipse at 65% 30%,#6b2e4c,transparent 48%),linear-gradient(145deg,#242533,#10141f 55%,#08080b)}
+.world-fluent:before{background:radial-gradient(ellipse at 75% 18%,#bc6032,transparent 48%),linear-gradient(145deg,#3d4245,#1b262d 50%,#0a0d0f)}
+.world-number{font-size:.65rem;letter-spacing:.19em;text-transform:uppercase;font-weight:800;color:#f2d7c2}
+.world-copy h3{font:800 clamp(1.7rem,4vw,2.7rem)/1.03 'Cinzel',serif;text-transform:uppercase;margin:0 0 14px;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.world-copy p{margin:0;color:rgba(255,255,255,.86);line-height:1.6}
+.world-footer{margin-top:25px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.world-footer p{color:var(--muted);line-height:1.6;max-width:540px}
+@media(max-width:760px){.world-grid{grid-template-columns:1fr}.world-card{min-height:250px}.world-footer{flex-direction:column;align-items:stretch}.world-footer .btn{width:100%}}
 </style>
 </head>
 
@@ -406,6 +421,33 @@ a:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
         <a class="btn orange" href="https://www.youtube.com/@Little_Tin_God" target="_blank" rel="noopener noreferrer">Explore the Videos ↗</a>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section featured-worlds" aria-labelledby="featured-worlds-title">
+  <div class="panel">
+    <p class="kicker">From the studio</p>
+    <h2 class="section-title" id="featured-worlds-title">Featured worlds</h2>
+    <p class="section-intro">Four distinct songs. Four different cinematic experiences. Start with whichever catches your curiosity.</p>
+    <div class="world-grid">
+      <article class="world-card world-tick">
+        <span class="world-number">01 / Rhythm &amp; rebellion</span>
+        <div class="world-copy"><h3>Why Can't I<br>Line Up?</h3><p>A rhythm that refuses to fall in line.</p></div>
+      </article>
+      <article class="world-card world-save">
+        <span class="world-number">02 / Fantasy &amp; survival</span>
+        <div class="world-copy"><h3>Save Point</h3><p>One more chance. One impossible escape.</p></div>
+      </article>
+      <article class="world-card world-empty">
+        <span class="world-number">03 / Darkness &amp; longing</span>
+        <div class="world-copy"><h3>Empty as<br>the Night</h3><p>A dark world with something human at its centre.</p></div>
+      </article>
+      <article class="world-card world-fluent">
+        <span class="world-number">04 / Industrial &amp; intimate</span>
+        <div class="world-copy"><h3>Fluent in<br>Your Almost</h3><p>The ache of something never quite arriving.</p></div>
+      </article>
+    </div>
+    <div class="world-footer"><p>Watch the films through the official channel while individual video links and final artwork are prepared.</p><a class="btn blue" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@Little_Tin_God">Watch on YouTube ↗</a></div>
   </div>
 </section>
 
