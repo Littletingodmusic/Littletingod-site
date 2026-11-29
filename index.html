@@ -3,7 +3,15 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Little Tin God</title>
+<title>Little Tin God | Original Music & Cinematic Music Videos</title>
+<meta name="description" content="Little Tin God creates original songs and cinematic animated music videos. Explore the music, discover the worlds, and listen on your favourite platform.">
+<meta name="theme-color" content="#030303">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Little Tin God — Original Music & Cinematic Music Videos">
+<meta property="og:description" content="Original songs. Cinematic animated worlds. The music is the soul. Everything else listens.">
+<meta property="og:url" content="https://littletingod.live/">
+<meta property="og:image" content="https://littletingod.live/hero-ltg.jpg">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -328,6 +336,88 @@ audio{width:100%}
   .btn{width:100%}
   .nav{width:calc(100% - 20px);justify-content:center}
 }
+
+.section-title{font-family:'Cinzel',serif;font-size:clamp(2.1rem,7vw,4.5rem);line-height:1.05;text-transform:uppercase;margin:0 0 16px}
+.section-intro{color:var(--muted);line-height:1.75;max-width:660px;margin:0 0 32px}
+.cinema{background:radial-gradient(circle at 78% 35%,rgba(255,123,34,.12),transparent 40%),linear-gradient(180deg,#030303,#0b0b0b,#030303)}
+.cinema-layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:0;border:1px solid var(--line);background:#0b0b0b;border-radius:24px;overflow:hidden}
+.cinema-art{min-height:400px;position:relative;display:block;overflow:hidden;background:#111}
+.cinema-art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;transition:transform .45s ease}
+.cinema-art:hover img{transform:scale(1.045)}
+.play-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:68px;width:68px;border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.55);backdrop-filter:blur(10px);border-radius:50%;display:grid;place-items:center;font-size:24px;padding-left:4px}
+.cinema-copy{padding:clamp(25px,4vw,55px);align-self:center}
+.cinema-copy h3{font-family:'Cinzel',serif;text-transform:uppercase;font-size:clamp(1.7rem,3vw,2.8rem);line-height:1.15;margin:0 0 20px}
+.cinema-copy p:not(.kicker){line-height:1.8;color:var(--muted)}
+.cinema-copy .cinema-titles{font-size:.85rem;color:#e5c3a4}
+.cinema-copy .btn{margin-top:18px}
+.catalog-links{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 28px}
+a:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+@media(max-width:760px){
+ .cinema-layout{grid-template-columns:1fr}
+ .cinema-art{min-height:260px}
+ .cinema-copy{padding:28px 22px}
+ .section{padding:100px 18px 70px}
+ .nav{gap:0}
+ .nav a{letter-spacing:.08em;font-size:.58rem;padding:10px 8px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cinema-art img{transition:none}}
+.featured-worlds{background:linear-gradient(180deg,#030303 0%,#070707 50%,#030303 100%)}
+.world-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.world-card{isolation:isolate;min-height:300px;position:relative;overflow:hidden;border-radius:19px;border:1px solid rgba(255,255,255,.16);padding:24px;display:flex;flex-direction:column;justify-content:space-between}
+.world-card:before{content:"";position:absolute;z-index:-1;inset:0;opacity:.95}
+.world-card:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,rgba(0,0,0,.87) 95%)}
+.world-tick:before{background:radial-gradient(ellipse at 75% 30%,#e8a55c 0%,#965526 23%,transparent 49%),linear-gradient(145deg,#344e51,#182b29 52%,#050c0b)}
+.world-save:before{background:radial-gradient(ellipse at 65% 40%,#b27d43,transparent 44%),linear-gradient(145deg,#465249,#152e31 56%,#080f0d)}
+.world-empty:before{background:radial-gradient(ellipse at 65% 30%,#6b2e4c,transparent 48%),linear-gradient(145deg,#242533,#10141f 55%,#08080b)}
+.world-fluent:before{background:radial-gradient(ellipse at 75% 18%,#bc6032,transparent 48%),linear-gradient(145deg,#3d4245,#1b262d 50%,#0a0d0f)}
+.world-number{font-size:.65rem;letter-spacing:.19em;text-transform:uppercase;font-weight:800;color:#f2d7c2}
+.world-copy h3{font:800 clamp(1.7rem,4vw,2.7rem)/1.03 'Cinzel',serif;text-transform:uppercase;margin:0 0 14px;text-shadow:0 2px 24px rgba(0,0,0,.6)}
+.world-copy p{margin:0;color:rgba(255,255,255,.86);line-height:1.6}
+.world-footer{margin-top:25px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+.world-footer p{color:var(--muted);line-height:1.6;max-width:540px}
+@media(max-width:760px){.world-grid{grid-template-columns:1fr}.world-card{min-height:250px}.world-footer{flex-direction:column;align-items:stretch}.world-footer .btn{width:100%}}
+
+.first-listen{margin:28px auto 0;padding:12px;display:flex;gap:16px;align-items:center;text-align:left;max-width:510px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.73);backdrop-filter:blur(12px);border-radius:16px}
+.first-listen img{width:104px;height:104px;object-fit:cover;border-radius:10px;flex:0 0 104px}
+.first-listen-body{flex:1;min-width:0}
+.first-listen-label{color:#ffbe76;text-transform:uppercase;letter-spacing:.13em;font-size:.63rem;font-weight:700;margin:0 0 7px}
+.first-listen-body strong{display:block;font-size:.93rem;margin-bottom:12px}
+.first-listen audio{display:block;width:100%;height:38px}
+.artwork-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.artwork-card{min-width:0;text-decoration:none;color:white;overflow:hidden;background:#131313;border:1px solid rgba(255,255,255,.14);border-radius:14px;transition:transform .2s,border-color .2s}
+.artwork-card:hover{transform:translateY(-3px);border-color:rgba(255,123,34,.6)}
+.artwork-card img{width:100%;display:block;aspect-ratio:1;object-fit:cover}
+.artwork-card span{display:block;font:700 .8rem 'Inter',sans-serif;line-height:1.4;padding:15px 12px}
+.artwork-card small{display:block;color:var(--gold);font-size:.7rem;margin-top:4px}
+.gallery-note{color:var(--muted);line-height:1.7;margin:28px 0 20px}
+@media(max-width:760px){.artwork-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.first-listen{margin-top:25px}.first-listen img{width:76px;height:76px;flex-basis:76px}.first-listen-body strong{font-size:.8rem}}
+
+.published-video{position:relative;isolation:isolate;min-height:420px}
+.published-video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play-overlay{cursor:pointer;position:absolute;inset:0;width:100%;height:100%;z-index:2;background:linear-gradient(transparent,#0009);border:0;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;font:800 .8rem 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.14em}
+.play-overlay span:first-child{width:75px;height:75px;display:grid;place-items:center;background:rgba(0,0,0,.65);border:1px solid #ffffffb3;border-radius:50%;font-size:1.8rem;padding-left:5px}
+.play-overlay:hover span:first-child{background:rgba(255,123,34,.7)}
+.video-mount{position:absolute;inset:0;z-index:3;pointer-events:none}.video-mount.active{pointer-events:auto}
+.video-mount iframe{width:100%;height:100%;border:0}
+.secondary-action{margin-left:10px}
+.video-note{margin:20px 0 0;color:var(--muted);font-size:.8rem;line-height:1.7}
+@media(max-width:760px){.published-video{min-height:260px}.secondary-action{margin-left:0;margin-top:10px}}
+.recent-music{background:linear-gradient(180deg,#050505,#0e0e0d,#050505)}.track-list{border-top:1px solid var(--line)}.track-list>div{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 8px;border-bottom:1px solid var(--line)}.track-list strong{font-size:1rem}.track-list span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.recent-music .actions{justify-content:flex-start;margin-top:28px}.about{min-height:65vh;text-align:center;background:radial-gradient(circle at 50% 40%,#b55a171a,transparent 55%),#050505}.about-inner{max-width:800px}.about-inner p:not(.kicker){color:var(--muted);font-size:clamp(1.05rem,2.5vw,1.32rem);line-height:1.85}.about-inner .about-mantra{color:var(--gold)!important;font-family:'Cinzel',serif;font-weight:800;margin-top:36px;line-height:1.45}@media(max-width:760px){.track-list>div{align-items:flex-start}.track-list span{text-align:right}.recent-music .actions{flex-direction:column}.nav a{font-size:.53rem;padding:10px 5px}}
+[hidden]{display:none!important}
+.nav{max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;flex-shrink:0}
+html{scroll-padding-top:90px}
+.archive-card img,.artwork-card img{background:#171717}
+@media(max-width:760px){
+ .nav{justify-content:flex-start;width:max-content;max-width:calc(100vw - 18px);padding:6px}
+ .nav a{padding:11px 9px;font-size:.64rem;letter-spacing:.06em}
+ .first-listen{max-width:100%}
+ .published-video{min-height:240px}
+ .cinema-copy .btn{display:flex;margin:12px 0 0;width:100%}
+ .section-intro{line-height:1.6}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 
@@ -335,61 +425,88 @@ audio{width:100%}
 
 <nav class="nav">
   <a href="#top">Signal</a>
-  <a href="#pocketfull">Current</a>
-  <a href="#archive">Archive</a>
+  <a href="#videos">Watch</a>
+  <a href="#archive">Listen</a>
+  <a href="#archive">Releases</a>
+  <a href="#about">About</a>
   <a href="#follow">Follow</a>
 </nav>
 
 <section class="section hero" id="top">
   <div class="panel">
-    <p class="kicker">Signal Received</p>
+    <p class="kicker">Original music · Cinematic animated worlds</p>
     <h1 class="mark">Little<br>Tin God</h1>
-    <p class="tagline">emotional transmissions for the ones still moving through the signal.</p>
-    <p class="micro">reception point</p>
+    <p class="tagline">Original songs brought to life through cinematic animated music videos.</p>
+    <p class="micro">The music is the soul. Everything else listens.</p>
+    <div class="first-listen" aria-label="Listen to Little Tin God">
+      <img src="kdyw-cover.jpg" alt="Knocking Down Your Walls cover artwork" width="112" height="112" fetchpriority="high">
+      <div class="first-listen-body">
+        <p class="first-listen-label">Hear the music · 30 second preview</p>
+        <strong>Knocking Down Your Walls</strong>
+        <audio controls preload="metadata" aria-label="Play 30 second preview of Knocking Down Your Walls">
+          <source src="kdyw-preview.mp3" type="audio/mpeg">
+          Your browser does not support audio playback.
+        </audio>
+      </div>
+    </div>
 
     <div class="actions">
-      <a class="btn orange" href="#pocketfull">Enter Transmission</a>
-      <a class="btn blue" href="#archive">Recovered Signals</a>
+      <a class="btn orange" href="#videos">Watch the Music Videos</a>
+      <a class="btn blue" href="#archive">Listen to the Music</a>
     </div>
   </div>
 </section>
 
-<section class="section feature" id="pocketfull">
-  <div class="release-card">
-    <img src="Pocket-full-of-rain-cover.jpg" alt="Pocket Full of Rain">
-
-    <div class="release-body">
-      <p class="kicker">Latest Transmission / Now Active</p>
-      <h2>Pocket Full<br>of Rain</h2>
-
-      <p>
-        one little touch can break the dark.<br>
-        some songs are carried like weather until they finally fall.
-      </p>
-
-      <div class="actions">
-        <a class="btn orange"
-        href="https://distrokid.com/hyperfollow/littletingod/pocket-full-of-rain"
-        target="_blank" rel="noopener">
-        Listen Now
-        </a>
+<section class="section cinema" id="videos" aria-labelledby="videos-title">
+  <div class="panel">
+    <p class="kicker">Original songs · Cinematic music videos</p>
+    <h2 class="section-title" id="videos-title">Watch the music</h2>
+    <p class="section-intro">The music is the soul. The worlds are how we hear it.</p>
+    <div class="cinema-layout">
+      <div class="cinema-art published-video">
+        <img src="Pocket-full-of-rain-cover.jpg" alt="Pocket Full of Rain original release artwork" loading="lazy">
+        <button class="play-overlay" type="button" id="play-pfr" aria-label="Play Pocket Full of Rain music video on this page"><span aria-hidden="true">▶</span><span>Watch video</span></button>
+        <div class="video-mount" id="pfr-mount"></div>
       </div>
-
-      <div class="quick-links">
-        <a href="https://open.spotify.com/track/4l1G5WQKv8C6aCtEDQ1iR7?si=QYvAqDfASkSoRye2tOlUzw" target="_blank" rel="noopener">Spotify</a>
-        <a href="https://music.apple.com/ca/album/pocket-full-of-rain/6782467972?i=6782467973" target="_blank" rel="noopener">Apple</a>
-        <a href="https://youtu.be/yNBxSbI0xjc?si=8NgbDMEK9rel6clj" target="_blank" rel="noopener">YouTube</a>
+      <div class="cinema-copy">
+        <p class="kicker">Featured original music video</p>
+        <h3>Pocket Full<br>of Rain</h3>
+        <p>See the song as a film. Press play to watch the music video here, or open it directly on YouTube.</p>
+        <a class="btn orange" href="https://youtu.be/yNBxSbI0xjc" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+        <a class="btn blue secondary-action" href="https://distrokid.com/hyperfollow/littletingod/pocket-full-of-rain" target="_blank" rel="noopener noreferrer">Listen on streaming ↗</a>
       </div>
     </div>
+    <p class="video-note">Explore released original music videos. More cinematic worlds will arrive here after their premieres.</p>
+  </div>
+</section>
+
+<section class="section featured-worlds" aria-labelledby="featured-worlds-title">
+  <div class="panel">
+    <p class="kicker">Art from the catalogue</p>
+    <h2 class="section-title" id="featured-worlds-title">Music you can see</h2>
+    <p class="section-intro">Real artwork from the music catalogue. Every cover opens a song. The cinematic film gallery will grow as the videos premiere.</p>
+    <div class="artwork-grid">
+      <a class="artwork-card" href="https://distrokid.com/hyperfollow/littletingod/pocket-full-of-rain" target="_blank" rel="noopener noreferrer"><img src="Pocket-full-of-rain-cover.jpg" alt="Original cover art for Pocket Full of Rain" loading="lazy"><span>Pocket Full of Rain <small>Listen ↗</small></span></a>
+      <a class="artwork-card" href="https://distrokid.com/hyperfollow/littletingod/pouring-rain/" target="_blank" rel="noopener noreferrer"><img src="pouring-rain-cover.jpg" alt="Original cover art for Pouring Rain" loading="lazy"><span>Pouring Rain <small>Listen ↗</small></span></a>
+      <a class="artwork-card" href="https://distrokid.com/hyperfollow/littletingod/secluded-soul" target="_blank" rel="noopener noreferrer"><img src="secluded-soul-cover.jpg" alt="Original cover art for Secluded Soul" loading="lazy"><span>Secluded Soul <small>Listen ↗</small></span></a>
+      <a class="artwork-card" href="https://distrokid.com/hyperfollow/littletingod/modern-crusader/" target="_blank" rel="noopener noreferrer"><img src="modern-crusader-cover.jpg" alt="Original cover art for Modern Crusader" loading="lazy"><span>Modern Crusader <small>Listen ↗</small></span></a>
+    </div>
+    <p class="gallery-note">For published original music videos, visit the official channel. New cinematic worlds will appear here when they premiere.</p>
+    <a class="btn blue" href="https://www.youtube.com/@Little_Tin_God" target="_blank" rel="noopener noreferrer">Watch Released Videos ↗</a>
   </div>
 </section>
 
 <section class="section archive" id="archive">
   <div class="panel">
-    <p class="kicker">Recovered Signals</p>
+    <p class="kicker">The music</p>
 
-    <h2 class="mark" style="font-size:clamp(2.4rem,10vw,5rem)">Archive</h2>
+    <h2 class="mark" style="font-size:clamp(2.4rem,10vw,5rem)">Selected Releases</h2>
 
+    <p class="section-intro">Explore the released singles below, or open the wider artist catalogue on Apple Music.</p>
+    <div class="catalog-links">
+      <a class="btn orange" href="https://music.apple.com/us/artist/little-tin-god/1893544903" target="_blank" rel="noopener noreferrer">Apple Music catalogue ↗</a>
+      <a class="btn blue" href="https://open.spotify.com/album/6dL3yxqqF4xTEGEIAPI5Sv" target="_blank" rel="noopener noreferrer">Save Point on Spotify ↗</a>
+    </div>
     <div class="archive-grid">
 
       <article class="archive-card">
@@ -489,6 +606,29 @@ audio{width:100%}
   </div>
 </section>
 
+<section class="section recent-music" id="more-releases" aria-labelledby="more-releases-title">
+  <div class="panel">
+    <p class="kicker">Beyond the selected covers</p>
+    <h2 class="section-title" id="more-releases-title">More original songs</h2>
+    <p class="section-intro">The released catalogue stretches beyond the artwork shown above. Discover the additional songs through the artist catalogue on Apple Music.</p>
+    <div class="track-list">
+      <div><strong>Save Point</strong><span>Original single</span></div>
+      <div><strong>Rain on Glass</strong><span>Original single</span></div>
+      <div><strong>Sunshine Chaos</strong><span>Original single</span></div>
+      <div><strong>Half Sung Prayer</strong><span>Original single</span></div>
+      <div><strong>Ripples</strong><span>Original single</span></div>
+    </div>
+    <div class="actions"><a class="btn orange" href="https://music.apple.com/us/artist/little-tin-god/1893544903" target="_blank" rel="noopener noreferrer">Browse Apple Music ↗</a><a class="btn blue" href="https://open.spotify.com/album/6dL3yxqqF4xTEGEIAPI5Sv" target="_blank" rel="noopener noreferrer">Save Point on Spotify ↗</a></div>
+  </div>
+</section>
+<section class="section about" id="about" aria-labelledby="about-title">
+  <div class="panel about-inner">
+    <p class="kicker">About the artist</p>
+    <h2 class="section-title" id="about-title">Little Tin God</h2>
+    <p>Original songs brought to life through cinematic animated music videos. The sounds come first: rhythms, melodies, words, and the feeling they leave behind. Each song can become a world of its own.</p>
+    <p class="about-mantra">The music is the soul.<br>Everything else listens.</p>
+  </div>
+</section>
 <section class="section follow" id="follow">
   <div class="panel">
     <p class="kicker">Continue Listening</p>
@@ -497,20 +637,38 @@ audio{width:100%}
       Reception Complete.
     </h2>
 
-    <p class="tagline">different versions. same signal.</p>
+    <p class="tagline">The music is the soul. Everything else listens.</p>
 
     <div class="socials">
-      <a class="icon-btn" href="https://www.tiktok.com/@little_tin_god" target="_blank" rel="noopener">TT</a>
-      <a class="icon-btn" href="https://www.youtube.com/@Little_Tin_God" target="_blank" rel="noopener">YT</a>
-      <a class="icon-btn" href="https://open.spotify.com/track/4l1G5WQKv8C6aCtEDQ1iR7?si=QYvAqDfASkSoRye2tOlUzw" target="_blank" rel="noopener">SP</a>
+      <a class="icon-btn" href="https://www.tiktok.com/@little_tin_god" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TT</a>
+      <a class="icon-btn" href="https://www.youtube.com/@Little_Tin_God" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YT</a>
+      <a class="icon-btn" href="https://www.instagram.com/little_tin_god" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+      <a class="icon-btn" href="https://open.spotify.com/album/6dL3yxqqF4xTEGEIAPI5Sv" target="_blank" rel="noopener noreferrer" aria-label="Save Point on Spotify">SP</a>
     </div>
   </div>
 </section>
 
 <footer class="footer">
-  different versions. same signal.<br>
+  Original music · Cinematic animated worlds<br>
   Contact: <a href="mailto:hello@littletingod.live">hello@littletingod.live</a>
 </footer>
 
+<script>
+(function(){
+  var b=document.getElementById('play-pfr'), mount=document.getElementById('pfr-mount');
+  if(!b||!mount)return;
+  b.addEventListener('click',function(){
+    var frame=document.createElement('iframe');
+    frame.src='https://www.youtube-nocookie.com/embed/yNBxSbI0xjc?autoplay=1&rel=0';
+    frame.title='Pocket Full of Rain — Little Tin God official music video';
+    frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allowFullscreen=true;
+    frame.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+    mount.appendChild(frame);
+    mount.classList.add('active');
+    b.hidden=true;
+  });
+})();
+</script>
 </body>
 </html>
