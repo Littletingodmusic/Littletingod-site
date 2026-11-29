@@ -402,7 +402,23 @@ a:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
 .secondary-action{margin-left:10px}
 .video-note{margin:20px 0 0;color:var(--muted);font-size:.8rem;line-height:1.7}
 @media(max-width:760px){.published-video{min-height:260px}.secondary-action{margin-left:0;margin-top:10px}}
-.recent-music{background:linear-gradient(180deg,#050505,#0e0e0d,#050505)}.track-list{border-top:1px solid var(--line)}.track-list>div{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 8px;border-bottom:1px solid var(--line)}.track-list strong{font-size:1rem}.track-list span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.recent-music .actions{justify-content:flex-start;margin-top:28px}.about{min-height:65vh;text-align:center;background:radial-gradient(circle at 50% 40%,#b55a171a,transparent 55%),#050505}.about-inner{max-width:800px}.about-inner p:not(.kicker){color:var(--muted);font-size:clamp(1.05rem,2.5vw,1.32rem);line-height:1.85}.about-inner .about-mantra{color:var(--gold)!important;font-family:'Cinzel',serif;font-weight:800;margin-top:36px;line-height:1.45}@media(max-width:760px){.track-list>div{align-items:flex-start}.track-list span{text-align:right}.recent-music .actions{flex-direction:column}.nav a{font-size:.53rem;padding:10px 5px}}</style>
+.recent-music{background:linear-gradient(180deg,#050505,#0e0e0d,#050505)}.track-list{border-top:1px solid var(--line)}.track-list>div{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 8px;border-bottom:1px solid var(--line)}.track-list strong{font-size:1rem}.track-list span{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.recent-music .actions{justify-content:flex-start;margin-top:28px}.about{min-height:65vh;text-align:center;background:radial-gradient(circle at 50% 40%,#b55a171a,transparent 55%),#050505}.about-inner{max-width:800px}.about-inner p:not(.kicker){color:var(--muted);font-size:clamp(1.05rem,2.5vw,1.32rem);line-height:1.85}.about-inner .about-mantra{color:var(--gold)!important;font-family:'Cinzel',serif;font-weight:800;margin-top:36px;line-height:1.45}@media(max-width:760px){.track-list>div{align-items:flex-start}.track-list span{text-align:right}.recent-music .actions{flex-direction:column}.nav a{font-size:.53rem;padding:10px 5px}}
+[hidden]{display:none!important}
+.nav{max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;flex-shrink:0}
+html{scroll-padding-top:90px}
+.archive-card img,.artwork-card img{background:#171717}
+@media(max-width:760px){
+ .nav{justify-content:flex-start;width:max-content;max-width:calc(100vw - 18px);padding:6px}
+ .nav a{padding:11px 9px;font-size:.64rem;letter-spacing:.06em}
+ .first-listen{max-width:100%}
+ .published-video{min-height:240px}
+ .cinema-copy .btn{display:flex;margin:12px 0 0;width:100%}
+ .section-intro{line-height:1.6}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 
 <body>
@@ -410,7 +426,7 @@ a:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
 <nav class="nav">
   <a href="#top">Signal</a>
   <a href="#videos">Watch</a>
-  <a href="#pocketfull">Listen</a>
+  <a href="#archive">Listen</a>
   <a href="#archive">Releases</a>
   <a href="#about">About</a>
   <a href="#follow">Follow</a>
@@ -436,7 +452,7 @@ a:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
 
     <div class="actions">
       <a class="btn orange" href="#videos">Watch the Music Videos</a>
-      <a class="btn blue" href="#pocketfull">Listen to the Music</a>
+      <a class="btn blue" href="#archive">Listen to the Music</a>
     </div>
   </div>
 </section>
@@ -460,7 +476,7 @@ a:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
         <a class="btn blue secondary-action" href="https://distrokid.com/hyperfollow/littletingod/pocket-full-of-rain" target="_blank" rel="noopener noreferrer">Listen on streaming ↗</a>
       </div>
     </div>
-    <p class="video-note">More original music videos and song worlds are being prepared. Unreleased films stay off this public-facing showcase.</p>
+    <p class="video-note">Explore released original music videos. More cinematic worlds will arrive here after their premieres.</p>
   </div>
 </section>
 
@@ -480,43 +496,13 @@ a:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
   </div>
 </section>
 
-<section class="section feature" id="pocketfull">
-  <div class="release-card">
-    <img src="Pocket-full-of-rain-cover.jpg" alt="Pocket Full of Rain">
-
-    <div class="release-body">
-      <p class="kicker">From the catalogue</p>
-      <h2>Pocket Full<br>of Rain</h2>
-
-      <p>
-        one little touch can break the dark.<br>
-        some songs are carried like weather until they finally fall.
-      </p>
-
-      <div class="actions">
-        <a class="btn orange"
-        href="https://distrokid.com/hyperfollow/littletingod/pocket-full-of-rain"
-        target="_blank" rel="noopener">
-        Listen Now
-        </a>
-      </div>
-
-      <div class="quick-links">
-        <a href="https://open.spotify.com/track/4l1G5WQKv8C6aCtEDQ1iR7?si=QYvAqDfASkSoRye2tOlUzw" target="_blank" rel="noopener">Spotify</a>
-        <a href="https://music.apple.com/ca/album/pocket-full-of-rain/6782467972?i=6782467973" target="_blank" rel="noopener">Apple</a>
-        <a href="https://youtu.be/yNBxSbI0xjc?si=8NgbDMEK9rel6clj" target="_blank" rel="noopener">YouTube</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="section archive" id="archive">
   <div class="panel">
     <p class="kicker">The music</p>
 
     <h2 class="mark" style="font-size:clamp(2.4rem,10vw,5rem)">Selected Releases</h2>
 
-    <p class="section-intro">Listen to selected releases below, or browse the wider catalogue on Apple Music and Spotify.</p>
+    <p class="section-intro">Explore the released singles below, or open the wider artist catalogue on Apple Music.</p>
     <div class="catalog-links">
       <a class="btn orange" href="https://music.apple.com/us/artist/little-tin-god/1893544903" target="_blank" rel="noopener noreferrer">Apple Music catalogue ↗</a>
       <a class="btn blue" href="https://open.spotify.com/album/6dL3yxqqF4xTEGEIAPI5Sv" target="_blank" rel="noopener noreferrer">Save Point on Spotify ↗</a>
@@ -654,10 +640,10 @@ a:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
     <p class="tagline">The music is the soul. Everything else listens.</p>
 
     <div class="socials">
-      <a class="icon-btn" href="https://www.tiktok.com/@little_tin_god" target="_blank" rel="noopener">TT</a>
+      <a class="icon-btn" href="https://www.tiktok.com/@little_tin_god" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TT</a>
       <a class="icon-btn" href="https://www.youtube.com/@Little_Tin_God" target="_blank" rel="noopener noreferrer" aria-label="YouTube">YT</a>
       <a class="icon-btn" href="https://www.instagram.com/little_tin_god" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
-      <a class="icon-btn" href="https://open.spotify.com/track/4l1G5WQKv8C6aCtEDQ1iR7?si=QYvAqDfASkSoRye2tOlUzw" target="_blank" rel="noopener">SP</a>
+      <a class="icon-btn" href="https://open.spotify.com/album/6dL3yxqqF4xTEGEIAPI5Sv" target="_blank" rel="noopener noreferrer" aria-label="Save Point on Spotify">SP</a>
     </div>
   </div>
 </section>
