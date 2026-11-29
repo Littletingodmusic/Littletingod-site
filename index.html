@@ -391,6 +391,17 @@ a:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
 .artwork-card small{display:block;color:var(--gold);font-size:.7rem;margin-top:4px}
 .gallery-note{color:var(--muted);line-height:1.7;margin:28px 0 20px}
 @media(max-width:760px){.artwork-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.first-listen{margin-top:25px}.first-listen img{width:76px;height:76px;flex-basis:76px}.first-listen-body strong{font-size:.8rem}}
+
+.published-video{position:relative;isolation:isolate;min-height:420px}
+.published-video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play-overlay{cursor:pointer;position:absolute;inset:0;width:100%;height:100%;z-index:2;background:linear-gradient(transparent,#0009);border:0;color:white;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;font:800 .8rem 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.14em}
+.play-overlay span:first-child{width:75px;height:75px;display:grid;place-items:center;background:rgba(0,0,0,.65);border:1px solid #ffffffb3;border-radius:50%;font-size:1.8rem;padding-left:5px}
+.play-overlay:hover span:first-child{background:rgba(255,123,34,.7)}
+.video-mount{position:absolute;inset:0;z-index:3;pointer-events:none}.video-mount.active{pointer-events:auto}
+.video-mount iframe{width:100%;height:100%;border:0}
+.secondary-action{margin-left:10px}
+.video-note{margin:20px 0 0;color:var(--muted);font-size:.8rem;line-height:1.7}
+@media(max-width:760px){.published-video{min-height:260px}.secondary-action{margin-left:0;margin-top:10px}}
 </style>
 </head>
 
@@ -431,22 +442,24 @@ a:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
 
 <section class="section cinema" id="videos" aria-labelledby="videos-title">
   <div class="panel">
-    <p class="kicker">The songs become worlds</p>
-    <h2 class="section-title" id="videos-title">Original music videos</h2>
-    <p class="section-intro">Every world begins with a song. Explore the animated music videos and the stories inside the sound.</p>
+    <p class="kicker">Original songs · Cinematic music videos</p>
+    <h2 class="section-title" id="videos-title">Watch the music</h2>
+    <p class="section-intro">The music is the soul. The worlds are how we hear it.</p>
     <div class="cinema-layout">
-      <a class="cinema-art" href="https://www.youtube.com/@Little_Tin_God" target="_blank" rel="noopener noreferrer" aria-label="Explore Little Tin God original music videos on YouTube">
-        <img src="hero-ltg.jpg" alt="Little Tin God cinematic artwork" loading="lazy">
-        <span class="play-badge" aria-hidden="true">▶</span>
-      </a>
+      <div class="cinema-art published-video">
+        <img src="Pocket-full-of-rain-cover.jpg" alt="Pocket Full of Rain original release artwork" loading="lazy">
+        <button class="play-overlay" type="button" id="play-pfr" aria-label="Play Pocket Full of Rain music video on this page"><span aria-hidden="true">▶</span><span>Watch video</span></button>
+        <div class="video-mount" id="pfr-mount"></div>
+      </div>
       <div class="cinema-copy">
-        <p class="kicker">Enter the worlds</p>
-        <h3>Original songs.<br>Cinematic worlds.</h3>
-        <p>Animation, atmosphere and story are built around the sound — not the other way around.</p>
-        <p class="cinema-titles">Save Point · Empty as the Night · Why Can't I Line Up? · Fluent in Your Almost</p>
-        <a class="btn orange" href="https://www.youtube.com/@Little_Tin_God" target="_blank" rel="noopener noreferrer">Explore Our Videos ↗</a>
+        <p class="kicker">Featured original music video</p>
+        <h3>Pocket Full<br>of Rain</h3>
+        <p>See the song as a film. Press play to watch the music video here, or open it directly on YouTube.</p>
+        <a class="btn orange" href="https://youtu.be/yNBxSbI0xjc" target="_blank" rel="noopener noreferrer">Watch on YouTube ↗</a>
+        <a class="btn blue secondary-action" href="https://distrokid.com/hyperfollow/littletingod/pocket-full-of-rain" target="_blank" rel="noopener noreferrer">Listen on streaming ↗</a>
       </div>
     </div>
+    <p class="video-note">More original music videos and song worlds are being prepared. Unreleased films stay off this public-facing showcase.</p>
   </div>
 </section>
 
@@ -629,5 +642,22 @@ a:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
   Contact: <a href="mailto:hello@littletingod.live">hello@littletingod.live</a>
 </footer>
 
+<script>
+(function(){
+  var b=document.getElementById('play-pfr'), mount=document.getElementById('pfr-mount');
+  if(!b||!mount)return;
+  b.addEventListener('click',function(){
+    var frame=document.createElement('iframe');
+    frame.src='https://www.youtube-nocookie.com/embed/yNBxSbI0xjc?autoplay=1&rel=0';
+    frame.title='Pocket Full of Rain — Little Tin God official music video';
+    frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allowFullscreen=true;
+    frame.setAttribute('referrerpolicy','strict-origin-when-cross-origin');
+    mount.appendChild(frame);
+    mount.classList.add('active');
+    b.hidden=true;
+  });
+})();
+</script>
 </body>
 </html>
