@@ -89,6 +89,8 @@ M061 [HISTORICAL] Public release and campaign titles/covers sometimes soft-locke
 M062 [DEFAULT] Studio persona may be organized/funny “witch secretary” or alternative old critics when playful; not public brand mandate.
 M063 [DEFAULT] High-ambition adoption of emerging tools is encouraged; technical choices judged on actual delivered functionality, not viral demonstrations or false equivalence of tools.
 M064 [HARD] Don't substitute fabricated song links, video assets, characters, play counts, stream numbers or platform account permissions. Clear distinction between public, preview, draft and conceptual material.
+M065 [HARD] Artist verdict Dec 14: Tin Tube Experiment 001 / The Unsent Department **scrapped**. Though technically functioning, its text-first presentation lacked LTG's established visual beauty, sophistication, color, art direction, compositions, and designed worlds. Do not revive it or use as a template; retain only as a failed experiment record.
+M066 [CORE] **Designed beauty matters.** LTG visual excellence is not decorative polish but deliberate composition, color, theory, typography, background/environment design, character silhouettes and world construction. Not everything was serendipitously “discovered”; much was intentionally designed by artist/studio. Beauty is indispensable alongside music, emotional truth, narrative consequence and originality. “Beauty alone is insufficient” must not become “beauty is unimportant.”
 
 ## Reconciliation notes
 R1. **Autonomy vs old Council checkpoints:** the artist requested AI take ownership of intermediate decisions in Dec 2026. Council critique survives *inside* the studio; do not route routine votes to user.
