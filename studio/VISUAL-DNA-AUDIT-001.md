@@ -1,8 +1,8 @@
 # VISUAL DNA AUDIT 001 — 25 artist-supplied stills
-Date: 2026-12-14. Source: 25 files named IMG_2397.jpeg through IMG_2469.jpeg supplied within this studio conversation. **Project/song identity not verified**; don't assign as official Fluent, Paper Face or any other project without evidence. This is a preliminary frame-based audit only, not a full film/video/audio evaluation.
+Date: 2026-12-14. Source: 25 files named IMG_2397.jpeg through IMG_2469.jpeg supplied within this studio conversation. **Source identity confirmed by artist: _Pocket Full of Rain_ (one finished film).** Do not portray this as a representative multi-film sample. Other projects require their own actual art/film study. This is a preliminary frame-based audit only, not a full film/video/audio evaluation.
 
 ## What was actually inspected
-A 25-image visual contact sheet of the visible horizontal frame area was assembled and reviewed. These images show a recurring red-haired female adventurer in an industrial-fantasy world, large structures, stormy blue landscapes and golden dramatic skies, with one distinct older seated male figure, a strange blue fluid droplet on rusty metal and some shadowed human figures.
+**Artist-confirmed correction (2026-12-14): ALL 25 images are frames from the ONE film _Pocket Full of Rain_, not a cross-catalogue representative sampling.** A 25-image contact sheet was assembled and reviewed. This study therefore assesses Pocket Full of Rain's visual grammar only; no conclusions about other LTG films or whole-brand style may be inferred from these images alone. These images from _Pocket Full of Rain_ show a recurring red-haired female adventurer in an industrial-fantasy world, large structures, stormy blue landscapes and golden dramatic skies, with one distinct older seated male figure, a strange blue fluid droplet on rusty metal and some shadowed human figures.
 
 ## Deliberate visual craft visible in frames
 1. **Color tension:** purposeful steel/cobalt-blue vs warm amber/orange illumination, sometimes with violet/magenta transition. Color is not simply color grading; it draws a route through an emotional weather system. The cyan/teal highlights on rain-wet pavement, rimlit hair and rusted pipe are focal accents.
@@ -20,7 +20,7 @@ A 25-image visual contact sheet of the visible horizontal frame area was assembl
 - **IMG_2461** anonymous crowd/rain silhouette: potential generic narrative shorthand. It needs specific identities and actions if used.
 
 ## How to apply
-A. Treat these as **evidence of art direction achieved**, not a comprehensive identity or a licence to copy these pictures. We don't know which film or final sequence each shot belongs to.
+A. Treat these as **evidence of art direction achieved in _Pocket Full of Rain_**, not a comprehensive LTG identity or licence to copy. Exact final sequence placements should still be verified against the film.
 B. Preserve consciously designed palette, material ecology, emotional lighting, framing contrast and expressive character continuity.
 C. Reject cloning the orange/blue palette or red-haired figure into every project. A visual identity is a way of making decisions, not reuse of fixed stock image motifs.
 D. Strong next proof-of-capability should show a specific character doing something consequential in a richly designed location, with 3 different shot scales/compositions and non-generic motion.
@@ -31,3 +31,9 @@ F. Do not claim a browser/game is LTG-level just because it uses amber/teal or i
 Produce a visual-first PRIVATE proof (key art and/or film scene) integrated with musical and emotional specificities. Then decide interaction format. Verify ownership/context of the supplied stills before incorporating them into a public project.
 
 **The music is the soul. Everything else listens.**
+
+## New source strategy — artist clarification
+- YouTube final videos may provide reference frames for **released visual outcomes**; before/after generations, rejected images, exploratory variants, precise artistic intent and other project sources are *not* recoverable from the final video alone.
+- Build a distinct **film-by-film** visual evidence collection, then a cross-film synthesis. Do not equate one project's orange/blue weather, characters or vistas with the brand's complete visual DNA.
+- Artist can provide original generations and before/after sets in bulk later. The studio should handle intake, dedupe, classification, provenance, and creative design analysis rather than making the artist sort manually.
+- No direct Apple Photos access is presently connected; don't imply otherwise. Use a dedicated LTG-only archive when authorized and available.
