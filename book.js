@@ -13,7 +13,7 @@ function go(i,sound=listen,historyMode='pushState'){
  if(i){last=i;if(!seen.includes(i))seen.push(i);remember()}
  document.title=i?title+' — Little Tin God':'Little Tin God — The Book of Songs'
  document.body.classList.toggle('cover',!i);window.scrollTo(0,0)
- $('#scene').src=pic(images[0][0]);$('#scene').alt=images[0][2];document.body.style.setProperty('--pos',[74,55,39,32,55,65,40,44,50,34,48][i]+'%')
+ $('#scene').src=pic(images[0][0]);$('#scene').alt=images[0][2];document.body.style.setProperty('--pos',[74,55,39,32,55,65,40,44,50,34,60][i]+'%')
  if(!reduce){$('#scene').animate([{clipPath:'inset(0 0 0 70%)',opacity:.45},{clipPath:'inset(0 0 0 0)',opacity:1}],{duration:570,easing:'cubic-bezier(.25,.8,.25,1)'});$('#copy').animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],480)}
  $('#eyebrow').textContent=i?'Chapter '+pad(i)+(film<0?'　 /　 Studio preview':'　 /　 Original music video'):'Original songs　 /　 Animated worlds'
  $('h1').textContent=title;$('#lead').textContent=lead||'The music is the soul. Everything else listens.'
@@ -30,7 +30,7 @@ function go(i,sound=listen,historyMode='pushState'){
  catch(e){if(e.name!=='AbortError')prompt('Copy this chapter link',url)}
  };$('#more').append(share)
  }
- if($('#inspect'))on('#inspect',()=>i===3?notes(true):show(0))
+ if($('#inspect'))on('#inspect',()=>(i===3||i===10)?notes(true):show(0))
  $('#art span').textContent=i?'Art　 /　 '+pad(images.length):'Look closer'
  $('#return').textContent=!i&&last?'Resume　 /　'+pages[last][1]+' →':i===10?'Back to cover　↶':'Next　 /　'+pages[i+1][1]+'　→'
  $('#status').textContent=i?pad(i)+'　 /　10':'The book of songs　 /　 Vol. 01'
@@ -56,8 +56,8 @@ function notes(jump=false){
  if(!current)return go(1,false)
  let [id,title,,listenFor,first,body,second,end,film,images]=pages[current],n=[0,3,3,2,3,3,1,1,1,1,0][current]
  drawer('Underneath　 /　 '+pad(current),'<h2>'+title+'</h2><p class=listen>'+listenFor+'</p><button class=hot id=replay>▶　Replay the excerpt</button><h3>'+first+'</h3><p>'+body+'</p><button class=picture data-p="'+n+'"><img alt="'+images[n][1]+'" src="'+pic(images[n][0])+'">'+images[n][1]+'　 /　Inspect ＋</button><h3>'+second+'</h3><p>'+end+'</p><div class=links><button class=hot data-p=0>All '+images.length+' plates　→</button>'+(current===2?'<a href="save-point/index.html">Play the crossing ↗</a>':'')+(film>=0?'<a href="https://youtu.be/'+titles[film][2]+'" target=_blank rel=noopener>Music video ↗</a>':'')+'</div>')
- if(current===2||(current>=6&&current<=9)){
- const groups={2:[['The original studies',2],['Seven expressions',6],['The weight of the pack',13],['Ava and the Shrine Frog',18],['Across the chasm',21],['Cover study',23]],6:[['The characters',3],['Lore and locations',5],['Video frames',7],['Cover studies',12]],7:[['Emma and Tin',3],['Prism, disc and board',7],['Storyboards',10],['Video frames',13],['Two skies',16],['Reading the faces',18],['Motion studies',23]],8:[['Cover studies',2],['The billboard',4],['City at night',6],['Faces and glass',9]],9:[['Cover studies',3],['Brass and water',5],['The lost street',8],['The keeper',10]]}
+ if(current===2||(current>=6&&current<=10)){
+ const groups={2:[['The original studies',2],['Seven expressions',6],['The weight of the pack',13],['Ava and the Shrine Frog',18],['Across the chasm',21],['Cover study',23]],6:[['The characters',3],['Lore and locations',5],['Video frames',7],['Cover studies',12],['The lantern and the vault',14],['Portraits in stained glass',17],['The waltz',20]],7:[['Emma and Tin',3],['Prism, disc and board',7],['Storyboards',10],['Video frames',13],['Two skies',16],['Reading the faces',18],['Motion studies',23]],8:[['Cover studies',2],['The billboard',4],['City at night',6],['Faces and glass',9],['The space between',12],['Wardrobe studies',15],['Paired portraits',17]],9:[['Cover studies',3],['Brass and water',5],['The lost street',8],['The keeper',10]],10:[['Mara’s sketchbook',1],['Under cover',5],['At the window',8],['Through the lens',12],['The light returns',14]]}
  const book=document.createElement('div')
  book.innerHTML='<h3>Inside the sketchbook</h3>'+groups[current].map(([name,n])=>'<button class="entry" data-p="'+n+'"><small>'+pad(n+1)+'</small><img loading="lazy" alt="" src="'+pic(images[n][0])+'">'+name+'<b>↗</b></button>').join('')
 
@@ -81,6 +81,16 @@ function notes(jump=false){
  pose(1)
  book.prepend(strip)
  }
+
+ if(current===6)study(book,images,{title:'A waltz in three drawings',intro:'Follow the weight from their feet to their hands. Choose a pose or play the three drawings over the excerpt.',cuts:[
+ {name:'I · Plant',plates:[21],text:'Two figures stand under the arch. Their shadows meet at the floor.'},
+ {name:'II · Turn',plates:[22],text:'The room tips sideways. Watch the line between their shoulders.'},
+ {name:'III · Hold',plates:[24],text:'Everything comes to rest at her fingertips.'}]})
+ if(current===8)study(book,images,{title:'Put them in the same frame',intro:'Two separate sets of portraits. Bring the camera closer, one cut at a time. Tap either drawing to open it.',cuts:[
+ {name:'Street',plates:[17,18],text:'They could pass each other on this street.'},
+ {name:'Profile',plates:[19,20],text:'Cut at the shoulder. Now they seem to be listening.'},
+ {name:'Close',plates:[21,22],text:'Take away the skyline. Who looks lonelier now?'}]})
+ if(current===10)pane(book,images)
  if(current===7){
  const box=document.createElement('div')
  box.innerHTML='<h3>Two skies over the same song</h3><p>Slide between the two drawings. Keep your eye on Emma and Tin. What makes them get to their feet?</p><div style="position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px"><img alt="A city inside a giant squid" src="book/s8002.webp" style="width:100%;height:100%;object-fit:cover;display:block"><img id="amber" alt="A luminous squid over a waterfall" src="book/s8020.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 50%)"><div id="seam" style="position:absolute;inset:0 auto 0 50%;background:#fff8dc;width:2px;display:grid;place-content:center"><b style="color:#fff;background:#061522d9;border:1px solid #fff9;padding:7px;border-radius:50%;white-space:nowrap">‹　›</b></div><input aria-label="Compare the two skies" id="compare" type="range" min="0" max="100" value="50" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y"></div><div style="display:flex;justify-content:space-between"><button data-p="16">City inside • enlarge</button><button data-p="17">Waterfall • enlarge</button></div>'
@@ -134,3 +144,85 @@ function dust(t){if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerW
 g.clearRect(0,0,c.width,c.height);for(let j=1;j<=60;j++){let a=j*3.8+t*.0005,x=(j*181+24*Math.sin(a*.5))%c.width,y=c.height-(j*91+t*.009*(j%3+1))%c.height;g.fillStyle=j%4?'#ffc77a':'#86eaff';g.globalAlpha=.42+.35*Math.sin(a);g.beginPath();g.arc(x,y,.5+j%3*.47,0,7);g.fill()}if(!reduce)requestAnimationFrame(dust)}
 dust(0)
 
+
+function study(book,images,score){
+ const panel=document.createElement('section')
+ const pair=score.cuts[0].plates.length===2
+ panel.innerHTML='<h3>'+score.title+'</h3><p>'+score.intro+'</p><div class="studyStage" style="display:grid;gap:4px;grid-template-columns:'+(pair?'1fr 1fr':'1fr')+'"></div><div class="choices" style="display:flex;gap:5px;margin:12px 0"></div><p aria-live="polite" style="min-height:3.4em;margin:0"></p><button class="hot scorePlay" style="margin-bottom:1em"></button>'
+ const stage=panel.querySelector('.studyStage'),choices=panel.querySelector('.choices'),caption=panel.querySelector('[aria-live]'),play=panel.querySelector('.scorePlay')
+ let playing=false,active=-1
+ const frames=score.cuts.map(c=>c.plates.map(n=>{
+  const button=document.createElement('button'),img=new Image()
+  button.dataset.p=n
+  button.style.cssText='display:block;width:100%;padding:0;min-width:0;background:#02070d'
+  img.src=pic(images[n][0]);img.alt='Enlarge '+images[n][1]
+  img.style.cssText='display:block;width:100%;object-fit:contain;aspect-ratio:'+(pair?'4/5':'16/9')
+  button.append(img)
+  return button
+ }))
+ function select(i){
+  if(active===i)return
+  active=i
+  stage.replaceChildren(...frames[i])
+  caption.textContent=score.cuts[i].text
+  Array.from(choices.children).forEach((b,k)=>{
+   b.setAttribute('aria-pressed',k===i)
+   b.style.color=k===i?'#08131c':'#f2e6d5'
+   b.style.background=k===i?'#ffce99':'#ffffff0c'
+  })
+ }
+ score.cuts.forEach((c,i)=>{
+  const b=document.createElement('button')
+  b.style.cssText='flex:1;padding:12px 2px;min-height:44px;letter-spacing:.05em'
+  b.textContent=c.name;b.onclick=()=>{playing=false;select(i)}
+  choices.append(b)
+ })
+ function sync(){
+  play.textContent=audio.paused?'▶ Play the sequence':'Ⅱ Pause music'
+  if(playing&&!viewer.open)select(Math.min(score.cuts.length-1,Math.floor(audio.currentTime*score.cuts.length/(audio.duration||24))))
+ }
+ play.onclick=()=>{
+  if(!audio.paused){audio.pause();listen=false;return}
+  if(!playing||audio.ended)audio.currentTime=0
+  playing=true;start();sync()
+ }
+ function update(){sync();if($('#replay'))$('#replay').textContent=audio.paused?'▶ Replay the excerpt':'Ⅱ Pause'}
+ const events=['timeupdate','pause','play','ended']
+ events.forEach(e=>audio.addEventListener(e,update))
+ dialog.addEventListener('close',()=>events.forEach(e=>audio.removeEventListener(e,update)),{once:true})
+ select(0);sync();book.prepend(panel)
+}
+
+function pane(book,images){
+ const panel=document.createElement('section')
+ panel.innerHTML='<h3>On your side of the glass</h3><p>Wipe a path across the window. Listen for the guitar as the room comes back into focus.</p><div style="position:relative;overflow:hidden;aspect-ratio:16/9;background:#141920"><img alt="Mara behind the window" style="display:block;width:100%;height:100%"><canvas width="960" height="540" aria-label="Misted glass. Use Clear glass below to reveal the picture." style="position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair"></canvas></div><div class="links" style="margin:14px 0"><button class="hot" id="clearPane">Clear glass</button><button id="mist">Mist over</button><button data-p="0">Enlarge ↗</button></div><button class="hot" id="listenRain" style="margin-bottom:12px"></button>'
+ const img=panel.querySelector('img'),c=panel.querySelector('canvas'),ctx=c.getContext('2d')
+ function fog(){
+  ctx.globalCompositeOperation='source-over'
+  ctx.fillStyle='#aebdc5';ctx.fillRect(0,0,960,540)
+  if(img.naturalWidth){ctx.save();ctx.filter='blur(24px)';ctx.drawImage(img,-40,-24,1040,588);ctx.restore()}
+  ctx.fillStyle='#b5c6cf66';ctx.fillRect(0,0,960,540)
+  for(let i=0;i<560;i++){
+   const x=Math.random()*960,y=Math.random()*540,r=1+Math.random()*4
+   ctx.fillStyle='#1a263031';ctx.beginPath();ctx.ellipse(x,y,r,r*1.25,0,0,7);ctx.fill()
+   ctx.fillStyle='#fff7';ctx.fillRect(x-r*.55,y+r*.5,r,1.6)
+  }
+ }
+ img.onload=fog;img.src=pic(images[0][0]);fog()
+ function wipe(e){
+  const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*960/r.width,y=(e.clientY-r.top)*540/r.height
+  const m=ctx.createRadialGradient(x,y,18,x,y,71)
+  m.addColorStop(0,'black');m.addColorStop(1,'transparent')
+  ctx.globalCompositeOperation='destination-out';ctx.fillStyle=m;ctx.fillRect(x-72,y-72,144,144)
+ }
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);wipe(e)}
+ c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId))wipe(e)}
+ panel.querySelector('#clearPane').onclick=()=>ctx.clearRect(0,0,960,540)
+ panel.querySelector('#mist').onclick=fog
+ const btn=panel.querySelector('#listenRain')
+ btn.onclick=()=>$('#replay').click()
+ function label(){btn.textContent=audio.paused?'▶ Listen to Rain on Glass':'Ⅱ Pause'}
+ label();audio.addEventListener('play',label);audio.addEventListener('pause',label)
+ dialog.addEventListener('close',()=>{audio.removeEventListener('play',label);audio.removeEventListener('pause',label)},{once:true})
+ book.prepend(panel)
+}
