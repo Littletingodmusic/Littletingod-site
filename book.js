@@ -1,6 +1,6 @@
 'use strict'
 const $=s=>document.querySelector(s),on=(id,f)=>$(id).onclick=f, audio=$('audio'),dialog=$('#drawer'),viewer=$('#viewer'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
-const pad=n=>('0'+n).slice(-2),pic=n=>(typeof n==='number'||/^t[0-9]+$/.test(n))?'book/'+n+'.webp':n.startsWith('@')?'save-point/'+n.slice(1)+'.webp':'media/'+n+'.webp'
+const pad=n=>('0'+n).slice(-2),pic=n=>(typeof n==='number'||/^[tsf][0-9-]+$/.test(n))?'book/'+n+'.webp':n.startsWith('@')?'save-point/'+n.slice(1)+'.webp':'media/'+n+'.webp'
 const pages=[['cover','Little Tin God','','','','','','',-1,[[266,'Beside the fire','Find the two figures in the foreground. The city is a long way from here.'],[261,'Follow the light','The first chapter begins with a chase.']]],...stories]
 let current=0,plate=0,listen=false,turning=false,seen=[],last=0
 try{let data=JSON.parse(localStorage.ltgBook1);seen=data.seen;last=data.last}catch{}
@@ -19,6 +19,9 @@ function go(i,sound=listen,historyMode='pushState'){
  $('h1').textContent=title;$('#lead').textContent=lead||'The music is the soul. Everything else listens.'
  $('#notes').textContent=i?'Underneath　↗':'Explore quietly　→'
  $('#more').innerHTML=i===2?'<a href="save-point/index.html">Play Save Point　↗</a>':i===0?'<a href="tower.html#after-hours">After hours　↗</a><a href="tower.html">Explore the Tower　↗</a>':film>=0?'<a target="_blank" rel="noopener" href="https://youtu.be/'+titles[film][2]+'">Watch full video　↗</a>':'<button id="inspect">Open sketchbook　＋</button>'
+ if(i>=6&&i<=9){
+ const btn=document.createElement('button');btn.textContent='Sketchbook ＋';btn.onclick=()=>notes(true);$('#more').prepend(btn)
+ }
  if(i){
  let share=document.createElement('button');share.textContent='Share chapter ↗';share.onclick=async()=>{
  const url='https://littletingod.live/#'+id
@@ -53,6 +56,13 @@ function notes(jump=false){
  if(!current)return go(1,false)
  let [id,title,,listenFor,first,body,second,end,film,images]=pages[current],n=[0,3,3,2,3,3,1,1,1,1,0][current]
  drawer('Underneath　 /　 '+pad(current),'<h2>'+title+'</h2><p class=listen>'+listenFor+'</p><button class=hot id=replay>▶　Replay the excerpt</button><h3>'+first+'</h3><p>'+body+'</p><button class=picture data-p="'+n+'"><img alt="'+images[n][1]+'" src="'+pic(images[n][0])+'">'+images[n][1]+'　 /　Inspect ＋</button><h3>'+second+'</h3><p>'+end+'</p><div class=links><button class=hot data-p=0>All '+images.length+' plates　→</button>'+(current===2?'<a href="save-point/index.html">Play the crossing ↗</a>':'')+(film>=0?'<a href="https://youtu.be/'+titles[film][2]+'" target=_blank rel=noopener>Music video ↗</a>':'')+'</div>')
+ if(current>=6&&current<=9){
+ const groups={6:[['The characters',3],['Lore and locations',5],['Video frames',7],['Cover studies',12]],7:[['Emma and Tin',3],['Prism, disc and board',7],['Storyboards',10],['Video frames',13]],8:[['Cover studies',2],['The billboard',4],['City at night',6],['Faces and glass',9]],9:[['Cover studies',3],['Brass and water',5],['The lost street',8],['The keeper',10]]}
+ const book=document.createElement('div')
+ book.innerHTML='<h3>Inside the sketchbook</h3>'+groups[current].map(([name,n])=>'<button class="entry" data-p="'+n+'"><small>'+pad(n+1)+'</small><img loading="lazy" alt="" src="'+pic(images[n][0])+'">'+name+'<b>↗</b></button>').join('')
+ $('#content').append(book)
+ if(jump===true)dialog.scrollTop=book.offsetTop-95
+ }
  if(current===3){
  const box=document.createElement('div')
  box.innerHTML='<h3>When the city hears him</h3><p>Drag across the engine room. On the left, the city keeps time. On the right, the warmth of Tick’s workshop has reached the machinery.</p><div style="position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px"><img alt="The teal chamber" src="book/t405.webp" style="width:100%;display:block"><img id="amber" alt="The orange chamber" src="book/t385.webp" style="position:absolute;inset:0;width:100%;clip-path:inset(0 0 0 50%)"><div id="seam" style="position:absolute;inset:0 auto 0 50%;background:#fff8dc;width:2px;display:grid;place-content:center"><b style="color:#fff;background:#061522d9;border:1px solid #fff9;padding:7px;border-radius:50%;white-space:nowrap">‹　›</b></div><input aria-label="Compare the two engine rooms" id="compare" type="range" min="0" max="100" value="50" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y"></div><div style="display:flex;justify-content:space-between"><button data-p="13">City • enlarge</button><button data-p="14">Tick • enlarge</button></div>'
