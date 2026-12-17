@@ -1,6 +1,6 @@
 'use strict'
 const $=s=>document.querySelector(s),on=(id,f)=>$(id).onclick=f, audio=$('audio'),dialog=$('#drawer'),viewer=$('#viewer'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
-const pad=n=>('0'+n).slice(-2),pic=n=>typeof n==='number'?'book/'+n+'.webp':n.startsWith('@')?'save-point/'+n.slice(1)+'.webp':'media/'+n+'.webp'
+const pad=n=>('0'+n).slice(-2),pic=n=>(typeof n==='number'||/^t[0-9]+$/.test(n))?'book/'+n+'.webp':n.startsWith('@')?'save-point/'+n.slice(1)+'.webp':'media/'+n+'.webp'
 const pages=[['cover','Little Tin God','','','','','','',-1,[[266,'Beside the fire','Find the two figures in the foreground. The city is a long way from here.'],[261,'Follow the light','The first chapter begins with a chase.']]],...stories]
 let current=0,plate=0,listen=false,turning=false,seen=[],last=0
 try{let data=JSON.parse(localStorage.ltgBook1);seen=data.seen;last=data.last}catch{}
@@ -27,7 +27,7 @@ function go(i,sound=listen,historyMode='pushState'){
  catch(e){if(e.name!=='AbortError')prompt('Copy this chapter link',url)}
  };$('#more').append(share)
  }
- if($('#inspect'))on('#inspect',()=>show(0))
+ if($('#inspect'))on('#inspect',()=>i===3?notes(true):show(0))
  $('#art span').textContent=i?'Art　 /　 '+pad(images.length):'Look closer'
  $('#return').textContent=!i&&last?'Resume　 /　'+pages[last][1]+' →':i===10?'Back to cover　↶':'Next　 /　'+pages[i+1][1]+'　→'
  $('#status').textContent=i?pad(i)+'　 /　10':'The book of songs　 /　 Vol. 01'
@@ -49,10 +49,25 @@ document.addEventListener('click',e=>{let el=e.target.closest('[data-i]');if(el)
 function drawer(label,html){$('#label').textContent=label;$('#content').innerHTML=html;dialog.showModal();dialog.scrollTop=0}
 on('#close',()=>dialog.close());on('#index',()=>drawer('Contents　 /　 '+seen.length+' of 10 visited','<h2>The songs</h2>'+stories.map((s,i)=>'<button class=entry data-i="'+(i+1)+'"><small>'+pad(i+1)+'</small><img alt="" src="'+pic(s[9][0][0])+'">'+s[1]+'<b>'+(seen.includes(i+1)?'✦':'→')+'</b></button>').join('')+'<div class=links><a href="tower.html#after-hours">After hours ↗</a><a href="save-point/index.html">Play Save Point ↗</a><a href="tower.html">Tower ↗</a></div>'))
 on('#about',()=>drawer('Studio　 /　 Little Tin God','<h2>Before the picture</h2><p class=listen>The song begins with something personal. The art transforms it. The audience makes it personal again.</p><p>Most of these songs started as something I played. A guitar part on a phone. A rhythm in GarageBand. Sometimes a whole recording that sat for years before I knew what to do with it.</p><p>I use Suno to develop music, build character and world studies with generative tools, and work with Neural Frames and CapCut to make the videos. The part I keep coming back to is the moment a beautiful shot feels wrong against a song.</p><h3>One example</h3><p>On Tiptoe, the faces worked. Then the vocal let loose and the picture barely moved. We went back to the drawings. You can see the distance between the two characters open up and close again.</p><button class=hot data-i=5>Hear Tiptoe　→</button><h3>Find Little Tin God</h3><div class=links><a href="https://www.youtube.com/@Little_Tin_God" target=_blank rel=noopener>YouTube ↗</a><a href="https://www.instagram.com/little_tin_god" target=_blank rel=noopener>Instagram ↗</a><a href="https://www.tiktok.com/@little_tin_god" target=_blank rel=noopener>TikTok ↗</a></div><p>Make something worth standing behind.<br>The music is the soul. Everything else listens.</p>'))
-function notes(){
+function notes(jump=false){
  if(!current)return go(1,false)
- let [id,title,,listenFor,first,body,second,end,film,images]=pages[current],n=[0,3,3,1,3,3,1,1,1,1,0][current]
+ let [id,title,,listenFor,first,body,second,end,film,images]=pages[current],n=[0,3,3,2,3,3,1,1,1,1,0][current]
  drawer('Underneath　 /　 '+pad(current),'<h2>'+title+'</h2><p class=listen>'+listenFor+'</p><button class=hot id=replay>▶　Replay the excerpt</button><h3>'+first+'</h3><p>'+body+'</p><button class=picture data-p="'+n+'"><img alt="'+images[n][1]+'" src="'+pic(images[n][0])+'">'+images[n][1]+'　 /　Inspect ＋</button><h3>'+second+'</h3><p>'+end+'</p><div class=links><button class=hot data-p=0>All '+images.length+' plates　→</button>'+(current===2?'<a href="save-point/index.html">Play the crossing ↗</a>':'')+(film>=0?'<a href="https://youtu.be/'+titles[film][2]+'" target=_blank rel=noopener>Music video ↗</a>':'')+'</div>')
+ if(current===3){
+ const box=document.createElement('div')
+ box.innerHTML='<h3>When the city hears him</h3><p>Drag across the engine room. On the left, the city keeps time. On the right, the warmth of Tick’s workshop has reached the machinery.</p><div style="position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px"><img alt="The teal chamber" src="book/t405.webp" style="width:100%;display:block"><img id="amber" alt="The orange chamber" src="book/t385.webp" style="position:absolute;inset:0;width:100%;clip-path:inset(0 0 0 50%)"><div id="seam" style="position:absolute;inset:0 auto 0 50%;background:#fff8dc;width:2px;display:grid;place-content:center"><b style="color:#fff;background:#061522d9;border:1px solid #fff9;padding:7px;border-radius:50%;white-space:nowrap">‹　›</b></div><input aria-label="Compare the two engine rooms" id="compare" type="range" min="0" max="100" value="50" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y"></div><div style="display:flex;justify-content:space-between"><button data-p="13">City • enlarge</button><button data-p="14">Tick • enlarge</button></div>'
+ $('#content .links').before(box)
+ let knob=$('#compare')
+ function reveal(v){$('#amber').style.clipPath='inset(0 0 0 '+v+'%)';$('#seam').style.left=v+'%';knob.value=v}
+ knob.oninput=()=>reveal(knob.value)
+ function move(e){let r=knob.getBoundingClientRect();reveal(Math.max(0,Math.min(100,100*(e.clientX-r.left)/r.width)))}
+ knob.onpointerdown=e=>{e.preventDefault();knob.setPointerCapture(e.pointerId);move(e)}
+ knob.onpointermove=e=>{if(knob.hasPointerCapture(e.pointerId))move(e)}
+ const book=document.createElement('div')
+ book.innerHTML='<h3>Inside the sketchbook</h3>'+[['The capital',0],['Tick and the Princess',4],['The workshop',7],['Walkers and Titans',9],['The engine room',13],['Storyboards',15],['Cover studies',19]].map(([name,num])=>'<button class="entry" data-p="'+num+'"><small>'+pad(num+1)+'</small><img loading="lazy" alt="" src="'+pic(images[num][0])+'">'+name+'<b>↗</b></button>').join('')
+ $('#content').append(book)
+ if(jump===true)dialog.scrollTop=book.offsetTop-95
+ }
  on('#replay',()=>{if(!audio.paused){audio.pause();listen=false;$('#replay').textContent='▶　Replay the excerpt'}else{audio.currentTime=0;start();$('#replay').textContent='Ⅱ　Pause'}})
  $('#replay').textContent=audio.paused?'▶　Replay the excerpt':'Ⅱ　Pause'
 }
