@@ -29,7 +29,7 @@ function go(n,animate=true){
  $('h1').innerHTML=at?t:'Little <br>Tin God'
  $('#lead').textContent=at?desc:'The music is the soul. Everything else listens.'
  $('#enter').innerHTML=at?(at<7?'▶　Watch video':'Explore artwork　＋'):'Explore worlds　→'
- $('#second').textContent=at?(at<7?'Behind the song':'All worlds'):'▶　Watch a video'
+ $('#second').textContent=at?(at<7?'Behind the song':'All worlds'):'After hours　✦'
  $('#beacon').ariaLabel=at?'Discover '+notes[at][1]:'Find a signal'
  $('#station').textContent=pad(at)+'　/　'+t
  all('#rail button').forEach((b,i)=>{b.classList.toggle('active',i===at);b.setAttribute('aria-pressed',i===at)})
@@ -45,7 +45,7 @@ $('#rail').onpointerup=()=>drag=false
 $('#home').onclick=()=>go(0);$('#next').onclick=()=>go(at+1);$('#prev').onclick=()=>go(at-1)
 $('#station').onclick=()=>openView('map')
 $('#enter').onclick=()=>!at?openView('map'):at<7?watch(at-1):note()
-$('#second').onclick=()=>!at?watch(0):at<7?note():openView('map')
+$('#second').onclick=()=>!at?afterHours(1):at<7?note():openView('map')
 $('#beacon').onclick=()=>note()
 function display(k,tag,html){
  view=k;panel.hidden=false;$('#stage').hidden=true;player.hidden=true;document.body.classList.add('open')
@@ -85,7 +85,7 @@ $('#skip').onclick=()=>{select(23-song);play()}
 audio.onplay=audio.onpause=()=>{document.body.classList.toggle('playing',!audio.paused);$('#start').textContent=audio.paused?'▶':'Ⅱ';$('#start').ariaLabel=audio.paused?'Play preview':'Pause preview'}
 audio.ontimeupdate=()=>{$('#seek').value=audio.currentTime/(audio.duration||30)*100;$('#elapsed').textContent='0:'+pad(Math.floor(audio.currentTime))}
 $('#seek').oninput=e=>{if(audio.duration)audio.currentTime=audio.duration*e.target.value/100}
-document.onkeydown=e=>{if(modal.open)return;if(e.key==='Escape'){if(!player.hidden)player.hidden=true;else hide()}if(!view&&e.target.tagName!=='INPUT'&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();go(at+(e.key==='ArrowRight'?1:-1))}}
+document.onkeydown=e=>{if(!document.querySelector("#after").hidden||modal.open)return;if(e.key==='Escape'){if(!player.hidden)player.hidden=true;else hide()}if(!view&&e.target.tagName!=='INPUT'&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();go(at+(e.key==='ArrowRight'?1:-1))}}
 let finger
 $('#stage').ontouchstart=e=>{finger=e.target.closest('button,#rail')?null:e.touches[0]}
 $('#stage').ontouchend=e=>{let f=e.changedTouches[0];if(finger&&Math.abs(f.clientX-finger.clientX)>60&&Math.abs(f.clientY-finger.clientY)<65)go(at+(f.clientX<finger.clientX?1:-1))}
