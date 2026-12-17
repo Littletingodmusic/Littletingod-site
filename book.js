@@ -19,7 +19,7 @@ function go(i,sound=listen,historyMode='pushState'){
  $('h1').textContent=title;$('#lead').textContent=lead||'The music is the soul. Everything else listens.'
  $('#notes').textContent=i?'Underneath　↗':'Explore quietly　→'
  $('#more').innerHTML=i===2?'<a href="save-point/index.html">Play Save Point　↗</a>':i===0?'<a href="tower.html#after-hours">After hours　↗</a><a href="tower.html">Explore the Tower　↗</a>':film>=0?'<a target="_blank" rel="noopener" href="https://youtu.be/'+titles[film][2]+'">Watch full video　↗</a>':'<button id="inspect">Open sketchbook　＋</button>'
- if(i>=6&&i<=9){
+ if(i===2||(i>=6&&i<=9)){
  const btn=document.createElement('button');btn.textContent='Sketchbook ＋';btn.onclick=()=>notes(true);$('#more').prepend(btn)
  }
  if(i){
@@ -56,10 +56,31 @@ function notes(jump=false){
  if(!current)return go(1,false)
  let [id,title,,listenFor,first,body,second,end,film,images]=pages[current],n=[0,3,3,2,3,3,1,1,1,1,0][current]
  drawer('Underneath　 /　 '+pad(current),'<h2>'+title+'</h2><p class=listen>'+listenFor+'</p><button class=hot id=replay>▶　Replay the excerpt</button><h3>'+first+'</h3><p>'+body+'</p><button class=picture data-p="'+n+'"><img alt="'+images[n][1]+'" src="'+pic(images[n][0])+'">'+images[n][1]+'　 /　Inspect ＋</button><h3>'+second+'</h3><p>'+end+'</p><div class=links><button class=hot data-p=0>All '+images.length+' plates　→</button>'+(current===2?'<a href="save-point/index.html">Play the crossing ↗</a>':'')+(film>=0?'<a href="https://youtu.be/'+titles[film][2]+'" target=_blank rel=noopener>Music video ↗</a>':'')+'</div>')
- if(current>=6&&current<=9){
- const groups={6:[['The characters',3],['Lore and locations',5],['Video frames',7],['Cover studies',12]],7:[['Emma and Tin',3],['Prism, disc and board',7],['Storyboards',10],['Video frames',13],['Two skies',16],['Reading the faces',18],['Motion studies',23]],8:[['Cover studies',2],['The billboard',4],['City at night',6],['Faces and glass',9]],9:[['Cover studies',3],['Brass and water',5],['The lost street',8],['The keeper',10]]}
+ if(current===2||(current>=6&&current<=9)){
+ const groups={2:[['The original studies',2],['Seven expressions',6],['The weight of the pack',13],['Ava and the Shrine Frog',18],['Across the chasm',21],['Cover study',23]],6:[['The characters',3],['Lore and locations',5],['Video frames',7],['Cover studies',12]],7:[['Emma and Tin',3],['Prism, disc and board',7],['Storyboards',10],['Video frames',13],['Two skies',16],['Reading the faces',18],['Motion studies',23]],8:[['Cover studies',2],['The billboard',4],['City at night',6],['Faces and glass',9]],9:[['Cover studies',3],['Brass and water',5],['The lost street',8],['The keeper',10]]}
  const book=document.createElement('div')
  book.innerHTML='<h3>Inside the sketchbook</h3>'+groups[current].map(([name,n])=>'<button class="entry" data-p="'+n+'"><small>'+pad(n+1)+'</small><img loading="lazy" alt="" src="'+pic(images[n][0])+'">'+name+'<b>↗</b></button>').join('')
+
+ if(current===2){
+ const strip=document.createElement('section')
+ strip.innerHTML='<h3>How long is a second chance?</h3><p>Drag through seven drawings of Jenkins. Stop on the face you’d cut to just after a fall.</p><button class="picture" data-p="6" style="display:block;width:min(100%,31vh);margin:auto;padding:0"><img style="width:100%;height:auto;aspect-ratio:2/3;display:block" alt=""></button><input type="range" aria-label="Jenkins expression" min="1" max="7" value="1" style="display:block;width:100%;margin:8px 0;height:36px;accent-color:#7fe5e8;cursor:ew-resize"><div style="display:flex;align-items:center;justify-content:space-between"><button aria-label="Previous expression">←</button><strong aria-live="polite"></strong><button aria-label="Next expression">→</button></div>'
+ const range=strip.querySelector('input'),[frame,prev,next]=strip.querySelectorAll('button')
+ const frames=images.slice(6,13).map(([src,name])=>{const im=new Image();im.src=pic(src);im.alt=name;return im})
+ function pose(v){
+ const i=(v+6)%7
+ range.value=i+1
+ range.setAttribute('aria-valuetext',images[i+6][1])
+ frame.dataset.p=i+6
+ frame.firstChild.src=frames[i].src
+ frame.firstChild.alt='Enlarge • '+frames[i].alt
+ strip.querySelector('strong').textContent=pad(i+1)+' / '+frames[i].alt
+ }
+ range.oninput=()=>pose(+range.value)
+ prev.onclick=()=>pose(+range.value-1)
+ next.onclick=()=>pose(+range.value+1)
+ pose(1)
+ book.prepend(strip)
+ }
  if(current===7){
  const box=document.createElement('div')
  box.innerHTML='<h3>Two skies over the same song</h3><p>Slide between the two drawings. Keep your eye on Emma and Tin. What makes them get to their feet?</p><div style="position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px"><img alt="A city inside a giant squid" src="book/s8002.webp" style="width:100%;height:100%;object-fit:cover;display:block"><img id="amber" alt="A luminous squid over a waterfall" src="book/s8020.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 50%)"><div id="seam" style="position:absolute;inset:0 auto 0 50%;background:#fff8dc;width:2px;display:grid;place-content:center"><b style="color:#fff;background:#061522d9;border:1px solid #fff9;padding:7px;border-radius:50%;white-space:nowrap">‹　›</b></div><input aria-label="Compare the two skies" id="compare" type="range" min="0" max="100" value="50" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y"></div><div style="display:flex;justify-content:space-between"><button data-p="16">City inside • enlarge</button><button data-p="17">Waterfall • enlarge</button></div>'
