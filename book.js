@@ -57,9 +57,21 @@ function notes(jump=false){
  let [id,title,,listenFor,first,body,second,end,film,images]=pages[current],n=[0,3,3,2,3,3,1,1,1,1,0][current]
  drawer('Underneath　 /　 '+pad(current),'<h2>'+title+'</h2><p class=listen>'+listenFor+'</p><button class=hot id=replay>▶　Replay the excerpt</button><h3>'+first+'</h3><p>'+body+'</p><button class=picture data-p="'+n+'"><img alt="'+images[n][1]+'" src="'+pic(images[n][0])+'">'+images[n][1]+'　 /　Inspect ＋</button><h3>'+second+'</h3><p>'+end+'</p><div class=links><button class=hot data-p=0>All '+images.length+' plates　→</button>'+(current===2?'<a href="save-point/index.html">Play the crossing ↗</a>':'')+(film>=0?'<a href="https://youtu.be/'+titles[film][2]+'" target=_blank rel=noopener>Music video ↗</a>':'')+'</div>')
  if(current>=6&&current<=9){
- const groups={6:[['The characters',3],['Lore and locations',5],['Video frames',7],['Cover studies',12]],7:[['Emma and Tin',3],['Prism, disc and board',7],['Storyboards',10],['Video frames',13]],8:[['Cover studies',2],['The billboard',4],['City at night',6],['Faces and glass',9]],9:[['Cover studies',3],['Brass and water',5],['The lost street',8],['The keeper',10]]}
+ const groups={6:[['The characters',3],['Lore and locations',5],['Video frames',7],['Cover studies',12]],7:[['Emma and Tin',3],['Prism, disc and board',7],['Storyboards',10],['Video frames',13],['Two skies',16],['Reading the faces',18],['Motion studies',23]],8:[['Cover studies',2],['The billboard',4],['City at night',6],['Faces and glass',9]],9:[['Cover studies',3],['Brass and water',5],['The lost street',8],['The keeper',10]]}
  const book=document.createElement('div')
  book.innerHTML='<h3>Inside the sketchbook</h3>'+groups[current].map(([name,n])=>'<button class="entry" data-p="'+n+'"><small>'+pad(n+1)+'</small><img loading="lazy" alt="" src="'+pic(images[n][0])+'">'+name+'<b>↗</b></button>').join('')
+ if(current===7){
+ const box=document.createElement('div')
+ box.innerHTML='<h3>Two skies over the same song</h3><p>Slide between the two drawings. Keep your eye on Emma and Tin. What makes them get to their feet?</p><div style="position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:4px"><img alt="A city inside a giant squid" src="book/s8002.webp" style="width:100%;height:100%;object-fit:cover;display:block"><img id="amber" alt="A luminous squid over a waterfall" src="book/s8020.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 0 0 50%)"><div id="seam" style="position:absolute;inset:0 auto 0 50%;background:#fff8dc;width:2px;display:grid;place-content:center"><b style="color:#fff;background:#061522d9;border:1px solid #fff9;padding:7px;border-radius:50%;white-space:nowrap">‹　›</b></div><input aria-label="Compare the two skies" id="compare" type="range" min="0" max="100" value="50" style="position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y"></div><div style="display:flex;justify-content:space-between"><button data-p="16">City inside • enlarge</button><button data-p="17">Waterfall • enlarge</button></div>'
+ book.prepend(box)
+ let knob=box.querySelector('#compare')
+ function reveal(v){$('#amber').style.clipPath='inset(0 0 0 '+v+'%)';$('#seam').style.left=v+'%';knob.value=v}
+ knob.oninput=()=>reveal(knob.value)
+ function move(e){let r=knob.getBoundingClientRect();reveal(Math.max(0,Math.min(100,100*(e.clientX-r.left)/r.width)))}
+ knob.onpointerdown=e=>{e.preventDefault();knob.setPointerCapture(e.pointerId);move(e)}
+ knob.onpointermove=e=>{if(knob.hasPointerCapture(e.pointerId))move(e)}
+
+ }
  $('#content').append(book)
  if(jump===true)dialog.scrollTop=book.offsetTop-95
  }
