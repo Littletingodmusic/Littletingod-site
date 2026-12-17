@@ -1,0 +1,21 @@
+html{--gold:#ffae69}
+body.cover h1{font-size:clamp(62px,min(9vw,14vh),170px);max-width:7ch;line-height:.89}
+.cover #lead{max-width:31ch}
+.tower{color:#88dcf9}
+#eyebrow,#status,#label,#folio{font-family:'Courier New',monospace}
+.hot{border-radius:0;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%)}
+#ticks{background:repeating-linear-gradient(90deg,#a8dfff66 0 1px,transparent 1px 1%) center/100% 8px no-repeat}
+#art i{box-shadow:0 0 0 8px #81dbff20,0 0 35px #8bdcff50}
+@media(max-width:760px){nav{gap:3vw}nav a,nav button{font-size:clamp(9px,2.5vw,11px);letter-spacing:.07em}.cover #copy{max-width:95%}.cover .buttons{gap:13px;flex-wrap:wrap}.cover .buttons>*{font-size:10px}.cover #lead{max-width:28ch}body.cover h1{font-size:clamp(56px,15vw,89px)}}
+@media(max-height:680px){body.cover h1{font-size:9vh}.cover .buttons{gap:8px}}
+@media(max-height:480px){body.cover h1{font-size:11vh;max-width:16ch}}
+#ticks .here:after{background:#ffae69;height:3px}#ticks .here:before{content:'';position:absolute;top:4px;height:25px;width:2px;background:var(--gold);box-shadow:0 0 12px #ffa55f}
+.tower{white-space:nowrap}
+@media(max-width:355px){nav{gap:2.5vw}nav a,nav button{font-size:8px}}
+@media(max-height:680px){.cover #lead{font-size:16px}}
+@media(max-width:360px),(max-height:620px){
+ .cover #eyebrow{font-size:9px;letter-spacing:.05em}.cover #eyebrow:before{width:20px}
+ .cover #back:after{background:linear-gradient(#020910aa,transparent 15%,#01091493 32%,#020b15da 74%,#020b15)}
+ .cover #copy{max-width:100%}.cover .buttons>*{font-size:9px;letter-spacing:.06em}
+ .cover #play{padding-inline:11px}
+}

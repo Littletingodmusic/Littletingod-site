@@ -1,7 +1,7 @@
 'use strict'
 const $=s=>document.querySelector(s),on=(id,f)=>$(id).onclick=f, audio=$('audio'),dialog=$('#drawer'),viewer=$('#viewer'),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
 const pad=n=>('0'+n).slice(-2),pic=n=>(typeof n==='number'||/^[tsf][0-9-]+$/.test(n))?'book/'+n+'.webp':n.startsWith('@')?'save-point/'+n.slice(1)+'.webp':'media/'+n+'.webp'
-const pages=[['cover','Little Tin God','','','','','','',-1,[[266,'Beside the fire','Find the two figures in the foreground. The city is a long way from here.'],[261,'Follow the light','The first chapter begins with a chase.']]],...stories]
+const pages=[['cover','The Signal Book','','','','','','',-1,[[266,'Beside the fire','Find the two figures in the foreground. The city is a long way from here.'],[261,'Follow the light','The first chapter begins with a chase.']]],...stories]
 let current=0,plate=0,listen=false,turning=false,seen=[],last=0
 try{let data=JSON.parse(localStorage.ltgBook1);seen=data.seen;last=data.last}catch{}
 function remember(){try{localStorage.ltgBook1=JSON.stringify({seen,last})}catch{}}
@@ -9,37 +9,40 @@ function go(i,sound=listen,historyMode='pushState'){
  if(i<0)i=10;if(i>10)i=0
  if(dialog.open)dialog.close();if(viewer.open)viewer.close()
  current=i;const [id,title,lead,,,,,,film,images]=pages[i]
+ const frequency=signals.indexOf(id)
+ $('.tower').href=stationURL(frequency)
+ $('.tower').textContent=i?'Tower '+pad(frequency):'Tower'
  if(historyMode&&location.hash!=='#'+id)history[historyMode](null,'','#'+id)
  if(i){last=i;if(!seen.includes(i))seen.push(i);remember()}
- document.title=i?title+' — Little Tin God':'Little Tin God — The Book of Songs'
+ document.title=i?title+' — Little Tin God':'Little Tin God — The Signal Book'
  document.body.classList.toggle('cover',!i);window.scrollTo(0,0)
  $('#scene').src=pic(images[0][0]);$('#scene').alt=images[0][2];document.body.style.setProperty('--pos',[74,55,39,32,55,65,40,44,50,34,60][i]+'%')
  if(!reduce){$('#scene').animate([{clipPath:'inset(0 0 0 70%)',opacity:.45},{clipPath:'inset(0 0 0 0)',opacity:1}],{duration:570,easing:'cubic-bezier(.25,.8,.25,1)'});$('#copy').animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],480)}
- $('#eyebrow').textContent=i?'Chapter '+pad(i)+(film<0?'　 /　 Studio preview':'　 /　 Original music video'):'Original songs　 /　 Animated worlds'
- $('h1').textContent=title;$('#lead').textContent=lead||'The music is the soul. Everything else listens.'
- $('#notes').textContent=i?'Underneath　↗':'Explore quietly　→'
- $('#more').innerHTML=i===2?'<a href="save-point/index.html">Play Save Point　↗</a>':i===0?'<a href="tower.html#after-hours">After hours　↗</a><a href="tower.html">Explore the Tower　↗</a>':film>=0?'<a target="_blank" rel="noopener" href="https://youtu.be/'+titles[film][2]+'">Watch full video　↗</a>':'<button id="inspect">Open sketchbook　＋</button>'
- if(i===2||(i>=6&&i<=9)){
+ $('#eyebrow').textContent=i?'Signal '+pad(frequency)+'　/　Chapter '+pad(i):'Little Tin God　 /　 Tower archive'
+ $('h1').textContent=title;$('#lead').textContent=lead||'Ten songs from the Tower. Hear the music and turn through the drawings behind each world.'
+ $('#notes').textContent=i?'Underneath　↗':'Choose a chapter　→'
+ $('#more').innerHTML=i===2?'<a href="save-point/index.html">Play Save Point　↗</a>':i===0?'<a href="./#after-hours">After hours　↗</a><a href="./">Return to Tower　↗</a>':film>=0?'<a target="_blank" rel="noopener" href="https://youtu.be/'+titles[film][2]+'">Watch full video　↗</a>':'<button id="inspect">Open sketchbook　＋</button>'
+ if([1,2,6,7,8,9].includes(i)){
  const btn=document.createElement('button');btn.textContent='Sketchbook ＋';btn.onclick=()=>notes(true);$('#more').prepend(btn)
  }
  if(i){
  let share=document.createElement('button');share.textContent='Share chapter ↗';share.onclick=async()=>{
- const url='https://littletingod.live/#'+id
+ const url='https://littletingod.live/book.html#'+id
  try{if(navigator.share){await navigator.share({title:title+' — Little Tin God',url});return}
  await navigator.clipboard.writeText(url);share.textContent='Link copied ✓';setTimeout(()=>share.textContent='Share chapter ↗',2400)}
  catch(e){if(e.name!=='AbortError')prompt('Copy this chapter link',url)}
  };$('#more').append(share)
  }
- if($('#inspect'))on('#inspect',()=>(i===3||i===10)?notes(true):show(0))
+ if($('#inspect'))on('#inspect',()=>notes(true))
  $('#art span').textContent=i?'Art　 /　 '+pad(images.length):'Look closer'
- $('#return').textContent=!i&&last?'Resume　 /　'+pages[last][1]+' →':i===10?'Back to cover　↶':'Next　 /　'+pages[i+1][1]+'　→'
- $('#status').textContent=i?pad(i)+'　 /　10':'The book of songs　 /　 Vol. 01'
+ $('#return').textContent=!i&&last?'Resume　 /　'+pages[last][1]+' →':i===10?'Return to Tower　↗':'Next　 /　'+pages[i+1][1]+'　→'
+ $('#status').textContent=i?'CH '+pad(i)+'　 /　10':'Vol. 01　 /　 10 songs'
  $('#ticks').innerHTML=pages.map(([k,name],j)=>'<button aria-label="'+(j?name:'Cover')+'" title="'+name+'" class="'+(j===i?'here':seen.includes(j)?'read':'')+'" data-i="'+j+'"></button>').join('')
- audio.pause();listen=Boolean(sound&&i);$('#deck').hidden=!i;$('#track').textContent='24s excerpt';$('#seek').value=0;$('time').textContent='0:00'
+ audio.pause();listen=Boolean(sound&&i);$('#deck').hidden=!i;$('#track').textContent='Signal '+pad(frequency)+'　/　24s';$('#seek').value=0;$('time').textContent='0:00'
  if(i){audio.src='book/'+id+'.mp3';audio.load();if(listen)start()}else audio.removeAttribute('src')
  buttons()
 }
-function buttons(){let p=!audio.paused;$('#toggle').textContent=p?'Ⅱ':'▶';$('#play').textContent=current===0?'▶　Open with sound':p?'Ⅱ　Pause excerpt':'▶　Listen　24s';$('#mute').textContent=listen?'Auto next　On':'Auto next　Off'}
+function buttons(){let p=!audio.paused;$('#toggle').textContent=p?'Ⅱ':'▶';$('#play').textContent=current===0?'▶　Listen from the start':p?'Ⅱ　Pause excerpt':'▶　Listen　24s';$('#mute').textContent=listen?'Auto next　On':'Auto next　Off'}
 function start(){audio.volume=.9;audio.play().catch(e=>{if(e.name!=='AbortError'){listen=false;buttons();$('#track').textContent='Tap play to retry'}})}
 function toggle(){if(!current)return go(1,true);if(audio.paused)start();else{audio.pause();listen=false}}
 audio.onpause=audio.onplay=buttons
@@ -47,17 +50,17 @@ audio.onended=()=>{if(listen&&current<10&&!dialog.open&&!viewer.open)go(current+
 audio.ontimeupdate=()=>{let t=audio.currentTime;$('#seek').value=1000*t/(audio.duration||24);$('time').textContent='0:'+pad(Math.floor(t));audio.volume=Math.max(0,.88*Math.min(1,Math.max(.03,t*3),((audio.duration||24)-t)/1.7))}
 $('#seek').oninput=e=>{if(audio.duration)audio.currentTime=e.target.value*audio.duration/1000}
 on('#toggle',toggle);on('#play',toggle);on('#mute',()=>{listen=!listen;if(listen&&audio.paused)start();buttons()})
-on('#prev',()=>go(current-1));on('#next',()=>go(current+1));on('#return',()=>go(!current&&last?last:current+1));on('#logo',e=>{e.preventDefault();go(0)})
+on('#prev',()=>go(current-1));on('#next',()=>go(current+1));on('#return',()=>current===10?location.assign('./'):go(!current&&last?last:current+1));on('#logo',()=>audio.pause())
 document.addEventListener('click',e=>{let el=e.target.closest('[data-i]');if(el)go(+el.dataset.i);let p=e.target.closest('[data-p]');if(p)show(+p.dataset.p)})
 function drawer(label,html){$('#label').textContent=label;$('#content').innerHTML=html;dialog.showModal();dialog.scrollTop=0}
-on('#close',()=>dialog.close());on('#index',()=>drawer('Contents　 /　 '+seen.length+' of 10 visited','<h2>The songs</h2>'+stories.map((s,i)=>'<button class=entry data-i="'+(i+1)+'"><small>'+pad(i+1)+'</small><img alt="" src="'+pic(s[9][0][0])+'">'+s[1]+'<b>'+(seen.includes(i+1)?'✦':'→')+'</b></button>').join('')+'<div class=links><a href="tower.html#after-hours">After hours ↗</a><a href="save-point/index.html">Play Save Point ↗</a><a href="tower.html">Tower ↗</a></div>'))
+on('#close',()=>dialog.close());on('#index',()=>drawer('Contents　 /　 '+seen.length+' of 10 visited','<h2>The Signal Book</h2><p>Choose a chapter. The number beside each song is its signal on the Tower dial.</p>'+stories.map((s,i)=>'<button class=entry data-i="'+(i+1)+'"><small>'+pad(signals.indexOf(s[0]))+'</small><img alt="" src="'+pic(s[9][0][0])+'">'+s[1]+'<b>'+(seen.includes(i+1)?'✦':'→')+'</b></button>').join('')+'<div class=links><a href="./#after-hours">After hours ↗</a><a href="save-point/index.html">Play Save Point ↗</a><a href="./">Tower ↗</a></div>'))
 on('#about',()=>drawer('Studio　 /　 Little Tin God','<h2>Before the picture</h2><p class=listen>The song begins with something personal. The art transforms it. The audience makes it personal again.</p><p>Most of these songs started as something I played. A guitar part on a phone. A rhythm in GarageBand. Sometimes a whole recording that sat for years before I knew what to do with it.</p><p>I use Suno to develop music, build character and world studies with generative tools, and work with Neural Frames and CapCut to make the videos. The part I keep coming back to is the moment a beautiful shot feels wrong against a song.</p><h3>One example</h3><p>On Tiptoe, the faces worked. Then the vocal let loose and the picture barely moved. We went back to the drawings. You can see the distance between the two characters open up and close again.</p><button class=hot data-i=5>Hear Tiptoe　→</button><h3>Find Little Tin God</h3><div class=links><a href="https://www.youtube.com/@Little_Tin_God" target=_blank rel=noopener>YouTube ↗</a><a href="https://www.instagram.com/little_tin_god" target=_blank rel=noopener>Instagram ↗</a><a href="https://www.tiktok.com/@little_tin_god" target=_blank rel=noopener>TikTok ↗</a></div><p>Make something worth standing behind.<br>The music is the soul. Everything else listens.</p>'))
 function notes(jump=false){
  if(!current)return go(1,false)
  let [id,title,,listenFor,first,body,second,end,film,images]=pages[current],n=[0,3,3,2,3,3,1,1,1,1,0][current]
  drawer('Underneath　 /　 '+pad(current),'<h2>'+title+'</h2><p class=listen>'+listenFor+'</p><button class=hot id=replay>▶　Replay the excerpt</button><h3>'+first+'</h3><p>'+body+'</p><button class=picture data-p="'+n+'"><img alt="'+images[n][1]+'" src="'+pic(images[n][0])+'">'+images[n][1]+'　 /　Inspect ＋</button><h3>'+second+'</h3><p>'+end+'</p><div class=links><button class=hot data-p=0>All '+images.length+' plates　→</button>'+(current===2?'<a href="save-point/index.html">Play the crossing ↗</a>':'')+(film>=0?'<a href="https://youtu.be/'+titles[film][2]+'" target=_blank rel=noopener>Music video ↗</a>':'')+'</div>')
- if(current===2||(current>=6&&current<=10)){
- const groups={2:[['The original studies',2],['Seven expressions',6],['The weight of the pack',13],['Ava and the Shrine Frog',18],['Across the chasm',21],['Cover study',23]],6:[['The characters',3],['Lore and locations',5],['Video frames',7],['Cover studies',12],['The lantern and the vault',14],['Portraits in stained glass',17],['The waltz',20]],7:[['Emma and Tin',3],['Prism, disc and board',7],['Storyboards',10],['Video frames',13],['Two skies',16],['Reading the faces',18],['Motion studies',23]],8:[['Cover studies',2],['The billboard',4],['City at night',6],['Faces and glass',9],['The space between',12],['Wardrobe studies',15],['Paired portraits',17]],9:[['Cover studies',3],['Brass and water',5],['The lost street',8],['The keeper',10]],10:[['Mara’s sketchbook',1],['Under cover',5],['At the window',8],['Through the lens',12],['The light returns',14]]}
+ if(current!==3){
+ const groups={1:[['Abbot and Lyra',1],['The pursuit',6],['Underneath',8],['Cover study',11]],4:[['The quarry',0],['Wings and crew',3]],5:[['Callis and Crumb',0],['Inside the chamber',4],['Cover study',7]],2:[['The original studies',2],['Seven expressions',6],['The weight of the pack',13],['Ava and the Shrine Frog',18],['Across the chasm',21],['Cover study',23]],6:[['The characters',3],['Lore and locations',5],['Video frames',7],['Cover studies',12],['The lantern and the vault',14],['Portraits in stained glass',17],['The waltz',20]],7:[['Emma and Tin',3],['Prism, disc and board',7],['Storyboards',10],['Video frames',13],['Two skies',16],['Reading the faces',18],['Motion studies',23]],8:[['Cover studies',2],['The billboard',4],['City at night',6],['Faces and glass',9],['The space between',12],['Wardrobe studies',15],['Paired portraits',17]],9:[['Cover studies',3],['Brass and water',5],['The lost street',8],['The keeper',10]],10:[['Mara’s sketchbook',1],['Under cover',5],['At the window',8],['Through the lens',12],['The light returns',14]]}
  const book=document.createElement('div')
  book.innerHTML='<h3>Inside the sketchbook</h3>'+groups[current].map(([name,n])=>'<button class="entry" data-p="'+n+'"><small>'+pad(n+1)+'</small><img loading="lazy" alt="" src="'+pic(images[n][0])+'">'+name+'<b>↗</b></button>').join('')
 
@@ -125,7 +128,7 @@ function notes(jump=false){
  $('#replay').textContent=audio.paused?'▶　Replay the excerpt':'Ⅱ　Pause'
 }
 audio.addEventListener('ended',()=>{if($('#replay'))$('#replay').textContent='▶　Replay the excerpt'})
-on('#notes',notes)
+on('#notes',()=>current?notes():$('#index').click())
 function show(n){
  let images=pages[current][9];plate=(n+images.length)%images.length;let [src,title,body]=images[plate]
  $('#folio').textContent='Plate　'+pad(plate+1)+' / '+pad(images.length);$('#plate').src=pic(src);$('#plate').alt=title;$('#plate').className='';$('#zoom').textContent='Zoom ＋'
@@ -137,11 +140,34 @@ function turn(d){if(viewer.open)show(plate+d);else if(!dialog.open)go(current+d)
 document.onkeydown=e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1);if(e.code==='Space'&&e.target===document.body){e.preventDefault();toggle()}}
 let finger;document.ontouchstart=e=>{finger=e.touches.length===1&&!e.target.closest('button,a,input,#drawer,.big')?e.touches[0]:null}
 document.ontouchend=e=>{if(!finger)return;let dx=e.changedTouches[0].clientX-finger.clientX,dy=e.changedTouches[0].clientY-finger.clientY;if(Math.abs(dx)>62&&Math.abs(dy)<55)turn(dx>0?-1:1);finger=null}
-function route(){if(location.hash==='#after-hours')return location.replace('tower.html#after-hours');go(Math.max(0,pages.findIndex(p=>p[0]===location.hash.slice(1))),false,null)}
+function route(){if(location.hash==='#after-hours')return location.replace('./#after-hours');go(Math.max(0,pages.findIndex(p=>p[0]===location.hash.slice(1))),false,null)}
 window.onpopstate=route;route()
 const c=$('#sparks'),g=c.getContext('2d')
 function dust(t){if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}
-g.clearRect(0,0,c.width,c.height);for(let j=1;j<=60;j++){let a=j*3.8+t*.0005,x=(j*181+24*Math.sin(a*.5))%c.width,y=c.height-(j*91+t*.009*(j%3+1))%c.height;g.fillStyle=j%4?'#ffc77a':'#86eaff';g.globalAlpha=.42+.35*Math.sin(a);g.beginPath();g.arc(x,y,.5+j%3*.47,0,7);g.fill()}if(!reduce)requestAnimationFrame(dust)}
+g.clearRect(0,0,c.width,c.height);for(let j=1;j<=60;j++){let a=j*3.8+t*.0005,x=(j*181+24*Math.sin(a*.5))%c.width,y=c.height-(j*91+t*.009*(j%3+1))%c.height;g.fillStyle=j%4?'#ffc77a':'#86eaff';g.globalAlpha=.42+.35*Math.sin(a);g.beginPath();g.arc(x,y,.5+j%3*.47,0,7);g.fill()}if(meter&&!audio.paused&&!dialog.open&&!viewer.open){
+ meter.getByteFrequencyData(samples)
+ const r=$('#ticks').getBoundingClientRect()
+ for(let i=0;i<110;i++){
+  const height=samples[1+Math.floor((i/110)**2*100)]/255*14
+  g.globalAlpha=.68;g.fillStyle=i<55?'#ffb471':'#7edff7'
+  g.fillRect(r.left+i*r.width/110,r.top+r.height/2-height,Math.max(1,r.width/265),height*2)
+ }
+}
+if(!reduce)requestAnimationFrame(dust)}
+let meter,samples,soundContext
+if(!reduce&&window.AudioContext&&location.protocol!=='file:'){
+ document.addEventListener('click',e=>{
+  if(!e.target.closest('#play,#toggle,#replay,#listenRain,.scorePlay,[data-i],#mute'))return
+  try{
+   if(!soundContext){
+    soundContext=new AudioContext()
+    meter=soundContext.createAnalyser();meter.fftSize=256;samples=new Uint8Array(meter.frequencyBinCount)
+    soundContext.createMediaElementSource(audio).connect(meter);meter.connect(soundContext.destination)
+   }
+   soundContext.resume().catch(()=>{})
+  }catch{}
+ },true)
+}
 dust(0)
 
 

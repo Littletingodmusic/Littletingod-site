@@ -1,19 +1,23 @@
-<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name=theme-color content="#091019"><title>Little Tin God — The Book of Songs</title><meta name=description content="Step inside the original songs and animated music videos of Little Tin God. Hear the recordings, explore the drawings and play Save Point."><link rel=canonical href="https://littletingod.live/"><meta property="og:image" content="https://littletingod.live/book/266.webp"><meta property="og:title" content="Little Tin God — The Book of Songs"><link rel=icon href=eyes.svg><link rel=stylesheet href=book.css></head>
+<!doctype html><html lang="en"><head><script>
+function oldChapter(){
+ const hash=location.hash.slice(1)
+ if(['cover','fluent','save','tick','quarry','tiptoe','empty','sun','prayer','ripples','rain'].includes(hash))location.replace('book.html#'+hash)
+}
+oldChapter()
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#03121c"><title>Little Tin God — The Transmission Tower</title><meta name="description" content="Original songs and animated music videos by Little Tin God. Tune the tower to explore twelve worlds and open the Signal Book for sketches, music and stories."><link rel="canonical" href="https://littletingod.live/"><meta property="og:image" content="https://littletingod.live/media/tower.webp"><meta property="og:title" content="Little Tin God — The Transmission Tower"><link rel="icon" href="eyes.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="after.css"><link rel="stylesheet" href="signal.css?v=1"></head>
 <body>
-<div id=back><img id=scene src=book/266.webp alt=""><canvas id=sparks></canvas></div>
-<header><a href="#cover" id=logo><img src=eyes.svg alt=""> LTG</a><nav><button id=index>Chapters</button><a href="tower.html" class=tower>Tower</a><a href="save-point/index.html">Play</a><button id=about>Studio</button></nav></header>
-<main>
-<div id=copy><small id=eyebrow>Original music　 /　 Animated worlds</small>
-<h1>Little Tin God</h1><p id=lead>The music is the soul. Everything else listens.</p>
-<div class=buttons><button class=hot id=play>▶　Open with sound</button><button id=notes>Explore quietly　→</button></div>
-<div id=more></div>
-</div>
-<button id=art aria-label="Open illustrated plates"><i>＋</i><span>View artwork</span></button>
+<div id="sky"><img id="scene" src="media/tower.webp" alt="A radio tower and bell cathedral above the clouds, framed by a burning orange sun"><div id="shade"></div><canvas id="dust" aria-hidden="true"></canvas></div>
+<header><button id="home" aria-label="Return to the tower"><img src="eyes.svg" alt="">LTG</button>
+<nav><button data-view="map">Worlds</button><a href="book.html">Signal Book</a><button data-view="films">Watch</button><button data-view="songs">Listen</button><button data-view="about">Studio</button></nav>
+<button id="sound" aria-label="Open music player"><svg width="27" height="22" viewBox="0 0 27 22" stroke="currentColor" stroke-width="2"><path d="M2 8v6M7 4v14M12 1v20M17 6v10M22 3v16M27 9v4"/></svg><span>Radio</span></button></header>
+<main id="stage">
+<div id="copy" aria-live="polite"><div id="cue" class="micro"></div><h1>Little<br>Tin God</h1><p id="lead">Original songs and animated music videos.</p><div class="actions"><button id="enter" class="hot">Explore worlds</button><button id="second">Signal Book</button></div><div id="paths"></div></div>
+<button id="beacon" aria-label="Discover a transmission"><span></span></button>
+<section id="tuner" aria-label="World tuner"><div class="between"><button id="prev" aria-label="Previous world">←</button><button id="station"></button><button id="next" aria-label="Next world">→</button></div><div id="rail"></div></section>
 </main>
-<footer><div id=deck hidden><button id=toggle aria-label="Play or pause excerpt">▶</button><strong id=track></strong><input type=range id=seek min=0 max=1000 value=0 aria-label="Seek within excerpt"><time>0:00</time><button id=mute>Sound off</button></div>
-<div id=rail><button id=prev aria-label="Previous chapter">←</button><div id=ticks></div><button id=next aria-label="Next chapter">→</button></div>
-<div id=foot><small id=status></small><button id=return></button></div></footer>
-<dialog id=drawer><div class=bar><small id=label></small><button id=close>Close　×</button></div><section id=content></section></dialog>
-<dialog id=viewer><div class=bar><small id=folio></small><button id=zoom>Zoom ＋</button><button id=done>Close ×</button></div><div id=port><img alt="" id=plate></div><div id=caption><button id=left aria-label="Previous artwork">←</button><div><strong></strong><p></p></div><button id=right aria-label="Next artwork">→</button></div></dialog>
-<audio preload=none></audio>
-<script src=data.js></script><script src=chapters.js></script><script src=book.js></script></body></html>
+<section id="panel" hidden><div class="between"><small class="micro" id="tag"></small><button class="close" aria-label="Close panel">×</button></div><div id="inside"></div></section>
+<aside hidden id="player"><div class="between"><small class="micro" id="duration">Tower radio</small><button id="shut" aria-label="Minimize player">−</button></div><strong id="track"></strong><div class="between"><button id="skip" aria-label="Switch preview">⇄</button><button id="start" aria-label="Play preview">▶</button><input type="range" id="seek" aria-label="Seek preview" min="0" max="100" value="0"><small id="elapsed">0:00</small></div><a id="stream" target="_blank" rel="noopener">Hear the full song ↗</a></aside>
+<audio preload="none"></audio>
+<dialog><div class="between"><strong id="cap"></strong><button class="close" aria-label="Close video">×</button></div><div id="screen"></div><a target="_blank" rel="noopener" id="direct">Watch on YouTube ↗</a></dialog>
+<noscript><a href="https://www.youtube.com/@Little_Tin_God/videos">Watch Little Tin God music videos on YouTube</a></noscript>
+<script src="data.js"></script><script src="chapters.js?v=signal1"></script><script src="signals.js?v=1"></script><script src="tower.js?v=signal1"></script><script src="after.js?v=signal1"></script></body></html>
