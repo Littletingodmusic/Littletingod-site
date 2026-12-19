@@ -1,0 +1,8 @@
+# Public search access; no new AI-training crawler restrictions are set here.
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+Sitemap: https://littletingod.live/sitemap.xml
