@@ -38,7 +38,7 @@ function go(n,animate=true,write=true){
  $('#lead').textContent=at?desc:'The music is the soul. Everything else listens.'
  $('#enter').textContent=at?(at<7?'▶　Watch video':chapter?'Open chapter　↗':'Explore artwork　＋'):'Find a world　→'
  $('#second').textContent=at?(at<7?'Signal Book　↗':chapter?'Behind the song':'All worlds'):'The Signal Book　↗'
- $('#paths').innerHTML=(chapter?'<button data-song="'+chapter[0]+'">▶ Listen　24s</button>':'')+'<button id="night">After hours　✦</button>'+(at===2?'<a href="save-point/index.html">Play Save Point</a>':'')+(at===0?'<a href="music/">Music video index</a>':'')
+ $('#paths').innerHTML=(chapter?'<button data-song="'+chapter[0]+'">▶ Listen　24s</button>':'')+'<button id="night">After hours　✦</button>'+(at===2?'<a href="save-point/index.html">Play Save Point</a>':'')+(at===0?'<a style="color:#ffc28d" href="night/">Night Shift &#8599;</a><a href="music/">Videos</a>':'')
  $('#night').onclick=()=>afterHours(at||1)
  $('#beacon').title=notes[at][1]
  $('#beacon').ariaLabel=at?'Discover '+notes[at][1]:'Find a signal'

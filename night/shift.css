@@ -1,0 +1,63 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#203143,transparent 65%),#060c14;color:#fff5e1;font:16px/1.45 system-ui,sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+header,footer,small,nav span,button{font:600 11px/1.4 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.16em}
+header,footer{display:flex;justify-content:space-between;align-items:center;padding:0 5vw;height:75px;position:relative;z-index:3}
+header a{display:flex;align-items:center;gap:14px;min-height:44px}
+a:hover{color:#ffc68a}
+:focus-visible{outline:3px solid #91edff;outline-offset:3px}
+#lobby{text-align:center;width:90%;margin:auto;padding-bottom:5vh}
+h1,h2,strong{font:normal clamp(54px,7.7vw,124px)/1 Georgia,serif;letter-spacing:-.055em;margin:1vh 0 5vh}
+i,small{color:#ffbd82}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3vw}
+nav a{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:end;align-items:center;height:clamp(390px,64svh,940px);padding:34px 0;border:1px solid #f9d9af54;background:#101c28}
+nav a:before,#scene{content:"";position:absolute;inset:0;z-index:-2;background:var(--image) var(--x) center/cover;transition:transform .9s}
+nav a:after,#room:after{content:"";position:absolute;inset:0;background:linear-gradient(#020713df,transparent 25%,#04081511 42%,#030913 100%);z-index:-1}
+nav a:is(:hover,:focus-visible):before{transform:scale(1.06)}
+nav a:hover{border-color:#ffc687}
+nav small{position:absolute;top:24px;color:#fff6df;text-shadow:0 1px 5px black}
+strong{font-size:clamp(29px,3.65vw,76px);margin:16px 0}
+nav span{color:#ffd09e}
+nav span:after{content:"　↗"}
+svg{width:46px;fill:none;stroke:#ffcb94;stroke-width:1.8;filter:drop-shadow(0 2px 5px #000)}
+#room{position:relative;isolation:isolate;margin-top:-75px;min-height:100svh;display:flex;flex-direction:column;justify-content:end;padding-top:85px}
+#scene{background-position:center;background-size:cover}
+#room:after{z-index:1;pointer-events:none;background:linear-gradient(#030813cc,transparent 20%,transparent 40%,#030914ed 90%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+article,footer{position:relative;z-index:2}
+article{padding:6vh 6vw 3vh;pointer-events:none;text-shadow:0 2px 12px #000}
+article button,article input{pointer-events:auto}
+h2{font-size:clamp(40px,6vw,96px);margin:12px 0;outline:none!important}
+p{max-width:520px;font:clamp(18px,1.6vw,25px)/1.35 Georgia,serif;margin:12px 0 24px;text-wrap:pretty}
+#controls, .tempo{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{background:#07121fda;border:1px solid #ffffff66;border-radius:2px;padding:12px 17px;min-height:44px;letter-spacing:.09em}
+#controls button:first-child,button:hover{background:#ffbd82;border-color:#ffbd82;color:#131113}
+footer{padding:0 6vw;border-top:1px solid #ffffff38}
+footer button{padding:0;background:none;border:0;color:#98ddff}
+#worksGrid{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:14px}
+#machine{width:min(100%,630px);margin-bottom:20px}
+#machine button{background:#15384ce0;padding:0;min-height:36px}
+#machine [aria-pressed=true]{background:#ffae65;box-shadow:0 0 15px #ff994366}
+#machine .on{border:2px solid white;filter:brightness(1.5)}
+.tempo{font:13px monospace;color:#ffcf99}
+input{accent-color:#ffb06c;width:min(45vw,280px)}
+body[data-page=works] #scene{background-position:75% center;opacity:.65}
+body[data-page=works] article{background:linear-gradient(90deg,#030914de,transparent)}
+@media(max-width:800px){
+header,footer{height:62px;font-size:10px}
+#room{margin-top:-62px;padding-top:66px}
+h1{margin:0 0 3vh}
+nav{grid-template-columns:1fr;gap:10px;text-align:left}
+nav a{height:max(165px,calc((92svh - 142px)/3));align-items:start;padding:19px}
+nav a:before{background-position:center 39%}
+nav a:after{background:linear-gradient(90deg,#040915ed,transparent 95%)}
+nav small{top:18px;font-size:10px}
+nav span{font-size:10px}
+strong{font-size:35px;margin:0 0 7px}
+svg{position:absolute;right:5%;bottom:12%;width:34px}
+article{padding:20px 5vw}
+button{font-size:10px;padding:11px}
+#room:after{background:linear-gradient(#030813cb,transparent 18%,transparent 30%,#030914ed 83%)}
+}
+@media(prefers-reduced-motion:reduce){nav a:before{transition:none}}

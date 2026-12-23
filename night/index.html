@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Night Shift · Little Tin God</title>
+<meta name="description" content="Clear Mara’s window, write a beat with Tick or follow Tin through a midnight chase. Three interactive worlds from Little Tin God.">
+<meta name="theme-color" content="#080e17">
+<link rel="icon" href="../eyes.svg">
+<link rel="stylesheet" href="shift.css">
+<header><a href="../"><img width="46" src="../eyes.svg" alt=""> Little Tin God</a><a id="back" href="../">← Tower</a></header>
+<main>
+<section id="lobby">
+<h1>Night <i>Shift</i></h1>
+<nav aria-label="Choose an experience">
+<a href="#glass" style="--image:url(../book/t10563.webp);--x:61%">
+<small>01　/　Rain on Glass</small>
+<svg viewBox="0 0 56 56"><path d="M28 3Q2 35 28 41Q54 35 28 3ZM16 39C-20 56 76 56 40 39"/></svg>
+<strong>First Light</strong><span>Clear the window</span></a>
+<a href="#works" style="--image:url(../media/tick.webp);--x:32%">
+<small>02　/　Why Can’t I Line Up?</small>
+<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="24"/><path d="M12 24v8m8-15v22m8-29v36m8-26v16m8-12v8"/></svg>
+<strong>Tick’s Foundry</strong><span>Build a beat</span></a>
+<a href="#tin" style="--image:url(../media/cat.webp);--x:45%">
+<small>03　/　Sunshine Chaos</small>
+<svg viewBox="0 0 56 56"><path d="M5 33L8 7 20 18Q28 15 36 18L48 7 51 33Q48 44 28 50Q8 44 5 33ZM13 28Q22 27 23 34Q15 34 13 28ZM43 28Q34 27 33 34Q41 34 43 28Z"/></svg>
+<strong>Cat Burglar</strong><span>Choose Tin’s escape</span></a>
+</nav>
+</section>
+<section id="room" hidden>
+<div id="scene"></div>
+<canvas aria-hidden="true"></canvas>
+<article>
+<small id="label"></small>
+<h2 tabindex="-1"></h2>
+<p aria-live="polite"></p>
+<div id="machine" hidden></div>
+<div id="controls"></div>
+</article>
+<footer><button id="listen"></button><a id="book">Signal Book ↗</a></footer>
+</section>
+</main>
+<script src="shift.js"></script>
+</html>
