@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08161c"><title>The Relay Room · Little Tin God</title><meta name="description" content="Tune a little receiver beneath the Transmission Tower to discover silent motion studies and unseen Little Tin God worlds."><link rel="canonical" href="https://littletingod.live/relay/"><link rel="icon" href="../eyes.svg"><link rel="stylesheet" href="relay.css"></head>
+<body>
+<header><a href="../" class="brand"><img src="../eyes.svg" alt="">Little Tin God</a><nav><a href="../underneath/">The Underneath</a><a href="../music/">Music</a><a href="../night/">Night Shift</a></nav></header>
+<main>
+<div class="intro"><p class="eyebrow">ONUS // beneath the tower</p><h1>The Relay Room</h1><p>A little receiver for things that never found a broadcast. Turn the dial. Three silent transmissions are waiting.</p></div>
+<div class="console">
+<section class="screen-box" aria-label="Projection"><div class="screen" id="screen">
+<div class="static" aria-hidden="true"></div><video id="projection" playsinline muted preload="metadata" loop poster="" hidden></video>
+<div id="waiting"><span class="signal-icon" aria-hidden="true"></span><p>Searching the signal</p><small>Move the dial slowly, or choose a known frequency.</small></div>
+<div class="screen-tag" id="screen-tag">NO SIGNAL</div>
+</div><div class="transport"><button id="play" disabled>Play projection</button><span id="progress" role="status">0 of 3 signals recovered</span><span>Silent visual studies</span></div></section>
+<section class="controls" aria-label="Receiver controls"><p class="eyebrow">Tune the relay</p><div class="frequency"><output for="dial" id="reading">00.0</output><span>MHz<br><small>fictional frequency</small></span></div><div class="meter" aria-hidden="true"><span id="meter"></span></div><label for="dial">Frequency</label><input type="range" id="dial" min="0" max="100" step="1" value="0"><div class="ticks"><span>00</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+<div class="stations" role="group" aria-label="Known stations"><button data-band="0"><b>27</b><span>Coastal</span><i></i></button><button data-band="1"><b>58</b><span>Midnight</span><i></i></button><button data-band="2"><b>86</b><span>Pressure</span><i></i></button></div>
+<article class="note" aria-live="polite"><p id="note-label">Open frequency</p><h2 id="note-title">Nothing yet.</h2><p id="note-copy">Watch the signal meter warm up as you approach a transmission. All of these fragments exist independently of the finished films.</p><a href="../underneath/" id="note-link">Visit the archive ↗</a></article>
+<div id="complete" hidden><strong>The relay is open.</strong><p>Three fragments returned from the archive. There is more beneath the tower.</p><a href="../underneath/">Continue exploring ↗</a></div>
+</section>
+</div>
+<p class="source">These are studio motion studies, not alternate official film releases. The projections are silent; return to the original recordings for the music.</p>
+<a class="return" href="../">Return to the tower ↗</a>
+</main><footer><span>Little Tin God</span><span>The music is the soul. Everything else listens.</span></footer><script src="relay.js"></script></body></html>

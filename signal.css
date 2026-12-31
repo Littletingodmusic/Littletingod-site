@@ -1,6 +1,6 @@
 nav a,#paths,.random,.hub,.preview{font:600 12px/1.4 'Segoe UI',sans-serif;letter-spacing:.14em;text-transform:uppercase}
 nav a,.random,.preview{color:var(--b)}
-#paths{display:flex;align-items:center;gap:22px;color:#c7e9f6;margin-top:14px;font-size:11px}
+#paths{display:flex;flex-wrap:wrap;align-items:center;gap:22px;color:#c7e9f6;margin-top:14px;font-size:11px}
 #paths>*{padding:9px 0}
 #paths button:hover,.preview:hover{color:var(--w)}
 #map{height:clamp(570px,71vh,940px);margin:0 auto 18px;max-width:1540px;background:radial-gradient(ellipse closest-side,#05496461,#02182810 88%);isolation:isolate}
