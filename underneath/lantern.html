@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fourth Footstep • Empty as the Night • Little Tin God</title>
+<meta name="description" content="A waltz in three beats. Something in the dark takes a fourth. An interactive side story for Little Tin God’s Empty as the Night.">
+<meta name="theme-color" content="#090f19"><meta property="og:image" content="https://littletingod.live/book/t10283.webp">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080e18;color:#fff4df;font:16px system-ui}a,button{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit;background:none;border:0}a:hover,button:hover{color:#ffd393}header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px 5vw;font-size:14px}header a{letter-spacing:.18em;text-transform:uppercase;font-size:11px}header button{border:1px solid #466172;border-radius:30px;padding:9px 15px;color:#bbdef1}
+main{isolation:isolate;position:relative;overflow:hidden;min-height:76svh;display:flex;align-items:center;background:#08101b}
+#picture,main:before,#dust{position:absolute;inset:0;width:100%;height:100%;z-index:-3}#picture{object-fit:cover;object-position:50% 38%;width:72%;left:auto;right:0}
+main:before{content:"";z-index:-2;background:linear-gradient(90deg,#080e18 13%,#080e18fa 28%,#080e18aa 43%,transparent 72%),linear-gradient(0deg,#080e18,transparent 25%)}
+#dust{z-index:-1;pointer-events:none}i{position:absolute;width:3px;height:3px;background:#ffca87;box-shadow:0 0 9px #ff9e4f;border-radius:50%;animation:drift 8s infinite alternate ease-in-out}
+@keyframes drift{from{transform:translateY(30px);opacity:.12}to{transform:translate(18px,-55px);opacity:.9}}
+@keyframes enter{from{opacity:.25;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+article{padding:5vw;width:min(54%,750px)}small{color:#fbbe7e;letter-spacing:.18em;font-size:11px;text-transform:uppercase}h1{font:400 clamp(45px,6.6vw,105px)/.96 Georgia;letter-spacing:-.045em;margin:.3em 0;text-wrap:balance}p{font:clamp(18px,1.55vw,24px)/1.45 Georgia;max-width:34ch;text-wrap:pretty;color:#dbe7ef;margin:1em 0}
+#actions{display:flex;gap:9px;flex-wrap:wrap}#actions>*{border:1px solid #cda574;border-radius:3px;padding:13px 17px;background:#08121ee8;font-size:15px}#actions>:first-child{color:#161321;background:#ffd197}#actions>*:hover{filter:brightness(1.18)}footer{color:#afc8d5}#return{padding:8px 0}#notice{font-size:13px;color:#ffdbad}a:focus-visible,button:focus-visible{outline:3px solid #99e4ff;outline-offset:4px}h1:focus{outline:0}
+@media(max-width:760px){header,footer{padding:13px 5vw}main{display:block;min-height:auto;padding-top:min(43svh,74vw)}#picture{width:100%;height:min(59svh,100vw);object-position:center 33%}main:before{background:linear-gradient(0deg,#080e18 2%,transparent 45%);height:min(60svh,101vw)}article{padding:0 6vw 22px;width:100%}h1{font-size:clamp(40px,11vw,65px)}p{margin:.7em 0 1em}#actions>*{padding:12px;font-size:14px}footer{border-top:1px solid #263644}}
+@media(prefers-reduced-motion:reduce){#dust{display:none}}
+</style></head>
+<body>
+<header><a href="./">← The Underneath</a><button id="sound">▷ Play 24s preview</button></header>
+<main><img id="picture" src="../book/t10283.webp" alt="Cairn and Vela turning together in the cathedral"><div id="dust" aria-hidden="true"></div>
+<article><small id="label">Empty as the Night · Alternate tale</small><h1 id="title" tabindex="-1">The Fourth Footstep</h1><p id="line">Cairn and Vela dance in three. Every time they stop, somewhere beneath the floor, a fourth foot comes down.</p><div id="actions"></div><div id="notice" role="status"></div></article></main>
+<footer><a href="../book.html#empty">Signal Book ↗</a><button id="return">Start over</button><a href="https://youtu.be/Oiwrn2ZyX5E">Full film ↗</a></footer>
+<audio id="song" preload="none" src="../book/empty.mp3"></audio>
+<script>
+const el=id=>document.getElementById(id),song=el('song'),pic=el('picture'),actions=el('actions')
+const rooms={
+start:[10283,'Empty as the Night · Alternate tale','The Fourth Footstep',el('line').textContent,'Cairn and Vela turning in the cathedral',['Follow Cairn','c'],['Follow Vela','v']],
+c:[10295,'I  /  Cairn','A bad hinge','He knows that scrape. His left boot has made it since the buckle broke. Whatever lives downstairs has copied his limp.','Cairn, pale hair over blue eyes',['Stamp twice','stamp'],['Take off the boot','boot']],
+v:[10288,'I  /  Vela','A poor echo','Vela stops halfway through a turn. The sound below finishes it for her. Then, very softly, it starts again.','Vela in the light of the rose window',['Finish the turn','turn'],['Kneel and count','count']],
+stamp:[10444,'II  /  The answer','Two, then two','Dust jumps between the stones. Two small knocks come back. Cairn tries a third. A thousand rusty joints attempt it together.','A blue lantern in a tunnel of ribs',['Raise the lantern','watch'],['Slow the count','teach']],
+boot:[10278,'II  /  The lesson','Stocking feet','He sets his boot on the flagstones. It slides a little to the left, waits for him to catch up, then slides a little farther.','The pair standing on the polished floor',['Let the boot lead','teach'],['Look underneath','watch']],
+turn:[10284,'II  /  The courtesy','Your hand','Cairn bows over her fingers. Along the wall, every skull dips at precisely the same angle. One loses its jaw.','Cairn bending over Vela’s hand',['Bow back','teach'],['Find the late one','watch']],
+count:[10285,'II  /  The caller','One. Two…','On three she puts her ear to the floor. Someone down there is counting too. They have been leaving a space for her.','Cairn beneath the circular window',['Whisper three','teach'],['Wait one beat','watch']],
+watch:[10282,'III  /  The gallery','Front row','The smallest creature has both hands over its eyes. Between its fingers, one bright eye is fixed on their feet. It has been practising.','Small creatures crowd the dancers beneath an arch',['Give it the floor','coda'],['Another path','start']],
+teach:[10283,'III  /  The lesson','Wrong on purpose','Vela adds a fourth step. Cairn nearly falls over. From under the floor comes the enormous, relieved sound of everyone getting it right.','Their coats sweep across the tilted dance floor',['Take a bow','coda'],['Another path','start']],
+coda:[10278,'Coda  /  An alternate telling','The next dance','When the lantern goes out, two small hands come up through the grating. One for each of them.','Cairn and Vela back to back in the dark',['Watch The Other Waltz ↗','film'],['Dance again','start']]
+}
+function show(k){
+ const [id,label,title,line,alt,...links]=rooms[k]
+ pic.src='../book/t'+id+'.webp';pic.alt=alt
+ if(pic.animate&&!matchMedia('(prefers-reduced-motion: reduce)').matches)pic.animate([{opacity:.3,transform:'scale(1.03)'},{opacity:1,transform:'scale(1)'}],{duration:950,easing:'ease-out'})
+ el('label').textContent=label;el('title').textContent=title;el('line').textContent=line
+ actions.replaceChildren()
+ for(const [name,to] of links){const b=document.createElement(to==='film'?'a':'button');b.textContent=name;if(to==='film')b.href='https://youtu.be/pPOUjkYDbiQ';else b.onclick=()=>{show(to);el('title').focus({preventScroll:true})};actions.append(b)}
+}
+el('return').onclick=()=>show('start')
+el('sound').onclick=async()=>{el('notice').textContent='';if(!song.paused)return song.pause();try{await song.play()}catch{el('notice').textContent='Preview unavailable. The full film is linked below.'}}
+song.onplay=()=>el('sound').textContent='Ⅱ Pause preview'
+song.onpause=()=>el('sound').textContent='▷ Resume preview'
+song.onended=()=>el('sound').textContent='↻ Replay preview'
+for(let n=0;n<38;n++){const d=document.createElement('i');d.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;animation-delay:-'+Math.random()*8+'s';el('dust').append(d)}
+show('start')
+</script></body></html>
