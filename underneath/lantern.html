@@ -44,7 +44,7 @@ function show(k){
  actions.replaceChildren()
  for(const [name,to] of links){const b=document.createElement(to==='film'?'a':'button');b.textContent=name;if(to==='film')b.href='https://youtu.be/Oiwrn2ZyX5E';else b.onclick=()=>{show(to);el('title').focus({preventScroll:true})};actions.append(b)}
 }
-el('return').onclick=()=>show('start')
+el('return').onclick=()=>{show('start');el('title').focus()}
 el('sound').onclick=async()=>{el('notice').textContent='';if(!song.paused)return song.pause();try{await song.play()}catch{el('notice').textContent='Preview unavailable. The full film is linked below.'}}
 song.onplay=()=>el('sound').textContent='Ⅱ Pause preview'
 song.onpause=()=>el('sound').textContent='▷ Resume preview'
